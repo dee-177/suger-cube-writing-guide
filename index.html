@@ -3,164 +3,146 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Suger Intelligence — Writing Guideline</title>
+<title>Suger Intelligence — Writing Guide</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-
-:root {
-  --bg: #F4F2EC;
-  --surface: #FAFAF7;
-  --white: #FFFFFF;
-  --ink: #18170F;
-  --ink-2: #46443A;
-  --ink-3: #908E86;
-  --rule: #E2DED4;
-  --accent: #1A40C2;
-  --accent-bg: #EEF2FF;
-  --amber: #92400E;
-  --amber-bg: #FFFBEB;
-  --green: #064E3B;
-  --green-bg: #ECFDF5;
-  --red: #991B1B;
-  --red-bg: #FEF2F2;
-  --purple: #5B21B6;
-  --purple-bg: #F5F3FF;
-  --serif: 'DM Serif Display', Georgia, serif;
-  --sans: 'DM Sans', system-ui, sans-serif;
-  --mono: 'DM Mono', monospace;
+:root{
+  --bg:#F4F2EC;--surface:#FAFAF7;--white:#FFF;
+  --ink:#18170F;--ink2:#46443A;--ink3:#908E86;--rule:#E2DED4;
+  --blue:#1A40C2;--blue-bg:#EEF2FF;
+  --amber:#92400E;--amber-bg:#FFFBEB;
+  --green:#064E3B;--green-bg:#ECFDF5;
+  --red:#991B1B;--red-bg:#FEF2F2;
+  --serif:'DM Serif Display',Georgia,serif;
+  --sans:'DM Sans',system-ui,sans-serif;
+  --mono:'DM Mono',monospace;
 }
-
-body { font-family: var(--sans); background: var(--bg); color: var(--ink); min-height: 100vh; }
-
-.topbar {
-  background: var(--ink); color: #fff;
-  padding: 0 1.5rem; height: 48px;
-  display: flex; align-items: center; justify-content: space-between;
-  position: sticky; top: 0; z-index: 200;
-}
-.topbar-left { display: flex; align-items: center; gap: 10px; }
-.brand { font-family: var(--serif); font-size: 16px; }
-.badge { font-size: 10px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; background: #3B5BDB; color: #fff; padding: 2px 7px; border-radius: 3px; }
-.topbar-right { font-size: 11.5px; color: rgba(255,255,255,0.45); }
-.topbar-right span { color: rgba(255,255,255,0.8); }
-
-.layout { display: grid; grid-template-columns: 220px 1fr; min-height: calc(100vh - 48px); }
-
-.sidenav {
-  background: var(--white); border-right: 1px solid var(--rule);
-  padding: 1.5rem 0; position: sticky; top: 48px;
-  height: calc(100vh - 48px); overflow-y: auto;
-}
-.nav-section-label { font-size: 9.5px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--ink-3); padding: 10px 1.25rem 4px; }
-.nav-item { display: block; padding: 7px 1.25rem; font-size: 13px; color: var(--ink-2); cursor: pointer; border-left: 2px solid transparent; transition: all 0.12s; }
-.nav-item:hover { background: var(--bg); color: var(--ink); }
-.nav-item.active { color: var(--accent); border-left-color: var(--accent); background: var(--accent-bg); font-weight: 500; }
-.nav-divider { height: 1px; background: var(--rule); margin: 8px 0; }
-
-.main { padding: 2.5rem 3rem; max-width: 820px; }
-.section { display: none; }
-.section.active { display: block; }
-
-.page-header { margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--rule); }
-.page-eyebrow { font-size: 10.5px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--ink-3); margin-bottom: 6px; }
-.page-title { font-family: var(--serif); font-size: 32px; line-height: 1.15; letter-spacing: -0.5px; }
-.page-desc { font-size: 14px; color: var(--ink-2); margin-top: 8px; line-height: 1.6; max-width: 560px; }
-
-.callout { border-left: 3px solid var(--accent); background: var(--accent-bg); padding: 1rem 1.25rem; border-radius: 0 6px 6px 0; margin-bottom: 1.5rem; }
-.callout.amber { border-left-color: #D97706; background: var(--amber-bg); }
-.callout.green { border-left-color: #059669; background: var(--green-bg); }
-.callout-label { font-size: 10px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
-.callout.amber .callout-label { color: var(--amber); }
-.callout.green .callout-label { color: var(--green); }
-.callout-text { font-size: 13.5px; line-height: 1.6; color: var(--ink-2); }
-.callout-text strong { color: var(--ink); font-weight: 500; }
-
-.rule-list { margin-bottom: 1.5rem; }
-.rule-item { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--rule); font-size: 13.5px; line-height: 1.55; color: var(--ink-2); }
-.rule-item:last-child { border-bottom: none; }
-.rule-check { width: 18px; height: 18px; border-radius: 50%; background: var(--green-bg); color: var(--green); font-size: 9px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
-.rule-x { width: 18px; height: 18px; border-radius: 50%; background: var(--red-bg); color: var(--red); font-size: 9px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
-
-h2 { font-family: var(--serif); font-size: 22px; letter-spacing: -0.3px; margin: 2rem 0 0.75rem; }
-h3 { font-size: 13px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; color: var(--ink-3); margin: 1.5rem 0 0.5rem; }
-p { font-size: 14px; line-height: 1.7; color: var(--ink-2); margin-bottom: 1rem; }
-
-.template-block { background: #1E1E1E; color: #D4D4D4; font-family: var(--mono); font-size: 12.5px; line-height: 1.7; padding: 1.25rem 1.5rem; border-radius: 6px; margin: 1rem 0 1.5rem; overflow-x: auto; }
-.template-block .c-green { color: #6A9955; }
-.template-block .c-blue { color: #9CDCFE; }
-.template-block .c-yellow { color: #DCDCAA; }
-.template-block .c-orange { color: #CE9178; }
-
-.example-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 1rem 0 1.5rem; }
-.example-card { border-radius: 6px; padding: 1rem 1.1rem; font-size: 13px; line-height: 1.6; }
-.example-card.good { background: var(--green-bg); border: 1px solid #A7F3D0; color: var(--green); }
-.example-card.bad { background: var(--red-bg); border: 1px solid #FECACA; color: var(--red); }
-.example-label { font-size: 10px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; margin-bottom: 6px; }
-.example-text { font-size: 13px; line-height: 1.55; }
-
-/* REAL EXAMPLE BOXES */
-.real-example { border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; margin: 0 0 1rem; }
-.re-header { display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 1.1rem; background: var(--bg); border-bottom: 1px solid var(--rule); }
-.re-label { font-size: 10px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: var(--ink-3); }
-.re-cloud { font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 3px; }
-.cloud-aws { background: #FFF3E0; color: #E65100; }
-.cloud-azure { background: #E3F2FD; color: #1565C0; }
-.cloud-gcp { background: #E8F5E9; color: #2E7D32; }
-.re-body { padding: 1.1rem 1.25rem; background: var(--white); }
-.re-text { font-size: 13.5px; line-height: 1.7; color: var(--ink-2); margin-bottom: 0.75rem; }
-.re-text:last-child { margin-bottom: 0; }
-.re-text strong { color: var(--ink); font-weight: 500; }
-.re-source { font-size: 11.5px; color: var(--ink-3); padding-top: 0.75rem; border-top: 1px solid var(--rule); }
-.re-source a { color: var(--accent); text-decoration: none; }
-.re-source a:hover { text-decoration: underline; }
-.re-flag { font-size: 11px; color: var(--amber); font-style: italic; margin-top: 4px; }
-
-/* PERSONA TABS */
-.persona-tabs { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 1.5rem; border-bottom: 1px solid var(--rule); padding-bottom: 0; }
-.ptab { font-size: 12.5px; padding: 8px 14px; cursor: pointer; border: none; background: none; color: var(--ink-3); border-bottom: 2px solid transparent; font-family: var(--sans); transition: all 0.12s; margin-bottom: -1px; white-space: nowrap; }
-.ptab:hover { color: var(--ink); }
-.ptab.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 500; }
-.persona-panel { display: none; }
-.persona-panel.active { display: block; }
-
-/* PERSONA CARDS */
-.persona-card { background: var(--white); border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; margin-bottom: 1rem; }
-.pc-header { padding: 1rem 1.25rem; border-bottom: 1px solid var(--rule); display: flex; align-items: center; gap: 12px; }
-.pc-icon { width: 36px; height: 36px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
-.pc-name { font-size: 15px; font-weight: 500; color: var(--ink); }
-.pc-focus { font-size: 12px; color: var(--ink-3); margin-top: 1px; }
-.pc-body { padding: 1.1rem 1.25rem; }
-.pc-section-label { font-size: 10px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: var(--ink-3); margin-bottom: 6px; margin-top: 12px; }
-.pc-section-label:first-child { margin-top: 0; }
-.avoid-pill { display: inline-block; font-size: 11.5px; padding: 2px 8px; background: var(--red-bg); color: var(--red); border-radius: 3px; margin: 2px 3px 2px 0; }
-.do-pill { display: inline-block; font-size: 11.5px; padding: 2px 8px; background: var(--green-bg); color: var(--green); border-radius: 3px; margin: 2px 3px 2px 0; }
-
-.example-strip { background: var(--surface); border-top: 1px solid var(--rule); padding: 1rem 1.25rem; }
-.example-strip-label { font-size: 10px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: var(--ink-3); margin-bottom: 8px; }
-.example-strip-topic { font-size: 11.5px; color: var(--ink-3); margin-bottom: 4px; }
-.example-strip-text { font-size: 13px; line-height: 1.6; color: var(--ink-2); font-style: italic; }
-.example-strip-text em { font-style: normal; color: var(--ink); font-weight: 500; }
-
-/* ANGLE CARDS (persona per content type) */
-.angle-card { background: var(--white); border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; margin-bottom: 0.75rem; }
-.ac-head { padding: 0.75rem 1rem; border-bottom: 1px solid var(--rule); background: var(--bg); display: flex; align-items: center; gap: 8px; }
-.ac-icon { font-size: 14px; }
-.ac-name { font-size: 12.5px; font-weight: 500; color: var(--ink); }
-.ac-body { padding: 0.9rem 1rem; font-size: 13px; line-height: 1.65; color: var(--ink-2); }
-.ac-body strong { color: var(--ink); font-weight: 500; }
-
-/* TAG TABLE */
-.tag-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 1rem 0 1.5rem; }
-.tag-table th { text-align: left; font-size: 10.5px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: var(--ink-3); padding: 8px 12px; background: var(--bg); border-bottom: 1px solid var(--rule); }
-.tag-table td { padding: 9px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; color: var(--ink-2); }
-.tag-table tr:last-child td { border-bottom: none; }
-.tag-pill { display: inline-block; font-family: var(--mono); font-size: 11px; padding: 2px 7px; background: var(--bg); border: 1px solid var(--rule); border-radius: 3px; margin: 2px 3px 2px 0; color: var(--ink); }
-
-.checklist { margin: 1rem 0; }
-.check-item { display: flex; align-items: flex-start; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--rule); font-size: 13.5px; color: var(--ink-2); line-height: 1.5; }
-.check-item:last-child { border-bottom: none; }
-.check-box { width: 16px; height: 16px; border: 1.5px solid var(--rule); border-radius: 3px; flex-shrink: 0; margin-top: 2px; }
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);min-height:100vh}
+.topbar{background:var(--ink);color:#fff;padding:0 1.5rem;height:48px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:200}
+.topbar-left{display:flex;align-items:center;gap:10px}
+.brand{font-family:var(--serif);font-size:16px}
+.badge{font-size:10px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;background:#3B5BDB;color:#fff;padding:2px 7px;border-radius:3px}
+.topbar-right{font-size:11.5px;color:rgba(255,255,255,.45)}
+.topbar-right span{color:rgba(255,255,255,.8)}
+.layout{display:grid;grid-template-columns:230px 1fr;min-height:calc(100vh - 48px)}
+.sidenav{background:var(--white);border-right:1px solid var(--rule);padding:1.5rem 0;position:sticky;top:48px;height:calc(100vh - 48px);overflow-y:auto}
+.nav-part{font-size:9px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:rgba(255,255,255,.7);padding:8px 1.25rem 4px;background:var(--ink);margin-top:4px}
+.nav-part:first-child{margin-top:0}
+.nav-label{font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--ink3);padding:8px 1.25rem 3px}
+.nav-item{display:block;padding:6px 1.25rem;font-size:13px;color:var(--ink2);cursor:pointer;border-left:2px solid transparent;transition:all .12s}
+.nav-item:hover{background:var(--bg);color:var(--ink)}
+.nav-item.active{color:var(--blue);border-left-color:var(--blue);background:var(--blue-bg);font-weight:500}
+.nav-divider{height:1px;background:var(--rule);margin:6px 0}
+.main{padding:2.5rem 3rem;max-width:840px}
+.section{display:none}
+.section.active{display:block}
+.pg-header{margin-bottom:2rem;padding-bottom:1.5rem;border-bottom:1px solid var(--rule)}
+.pg-eye{font-size:10.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--ink3);margin-bottom:6px}
+.pg-title{font-family:var(--serif);font-size:30px;line-height:1.15;letter-spacing:-.5px}
+.pg-desc{font-size:14px;color:var(--ink2);margin-top:8px;line-height:1.6;max-width:560px}
+.callout{border-left:3px solid var(--blue);background:var(--blue-bg);padding:.9rem 1.2rem;border-radius:0 6px 6px 0;margin-bottom:1.25rem}
+.callout.amber{border-left-color:#D97706;background:var(--amber-bg)}
+.callout.green{border-left-color:#059669;background:var(--green-bg)}
+.callout.red{border-left-color:#DC2626;background:var(--red-bg)}
+.callout-icon{font-size:13px;margin-right:4px}
+.callout-label{font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--blue);margin-bottom:4px}
+.callout.amber .callout-label{color:var(--amber)}
+.callout.green .callout-label{color:var(--green)}
+.callout.red .callout-label{color:var(--red)}
+.callout-text{font-size:13px;line-height:1.6;color:var(--ink2)}
+.callout-text strong{color:var(--ink);font-weight:500}
+.rule-list{margin-bottom:1.5rem}
+.rule-item{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--rule);font-size:13.5px;line-height:1.55;color:var(--ink2)}
+.rule-item:last-child{border-bottom:none}
+.rule-check{width:18px;height:18px;border-radius:50%;background:var(--green-bg);color:var(--green);font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.rule-x{width:18px;height:18px;border-radius:50%;background:var(--red-bg);color:var(--red);font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.rule-num{width:18px;height:18px;border-radius:50%;background:var(--blue-bg);color:var(--blue);font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+h2{font-family:var(--serif);font-size:20px;letter-spacing:-.3px;margin:2rem 0 .6rem}
+h3{font-size:11.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--ink3);margin:1.5rem 0 .5rem}
+p{font-size:13.5px;line-height:1.7;color:var(--ink2);margin-bottom:1rem}
+.template{background:#1E1E1E;color:#D4D4D4;font-family:var(--mono);font-size:12px;line-height:1.75;padding:1.1rem 1.4rem;border-radius:6px;margin:1rem 0 1.5rem;overflow-x:auto}
+.c-green{color:#6A9955}.c-blue{color:#9CDCFE}.c-orange{color:#CE9178}.c-yellow{color:#DCDCAA}
+.eg-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:1rem 0 1.5rem}
+.eg-card{border-radius:6px;padding:.9rem 1rem;font-size:13px;line-height:1.6}
+.eg-card.good{background:var(--green-bg);border:1px solid #A7F3D0;color:var(--green)}
+.eg-card.bad{background:var(--red-bg);border:1px solid #FECACA;color:var(--red)}
+.eg-label{font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;margin-bottom:6px;display:flex;align-items:center;gap:5px}
+/* Full example block */
+.full-eg{border:1px solid var(--rule);border-radius:8px;overflow:hidden;margin:1rem 0 1.75rem}
+.fe-header{display:flex;align-items:center;justify-content:space-between;padding:.7rem 1.1rem;background:var(--bg);border-bottom:1px solid var(--rule)}
+.fe-meta{display:flex;align-items:center;gap:6px}
+.fe-src{font-size:11px;color:var(--ink3)}
+.fe-type{font-size:11px;font-weight:600;padding:2px 8px;border-radius:3px}
+.ft-action{background:#FEF2F2;color:#991B1B}
+.ft-new{background:#ECFDF5;color:#064E3B}
+.ft-policy{background:#FFFBEB;color:#92400E}
+.ft-concept{background:#EEF2FF;color:#1A40C2}
+.ft-ref{background:#F5F3FF;color:#5B21B6}
+.ft-playbook{background:#F0FDF4;color:#166534}
+.fe-cloud{font-size:11px;font-weight:500;padding:2px 8px;border-radius:3px}
+.cloud-aws{background:#FFF3E0;color:#E65100}
+.cloud-azure{background:#E3F2FD;color:#1565C0}
+.cloud-gcp{background:#E8F5E9;color:#2E7D32}
+.fe-body{padding:1.25rem 1.5rem;background:var(--white)}
+.fe-headline{font-family:var(--serif);font-size:17px;line-height:1.3;color:var(--ink);margin-bottom:.75rem;letter-spacing:-.2px}
+.fe-p{font-size:13.5px;line-height:1.75;color:var(--ink2);margin-bottom:.75rem}
+.fe-p:last-child{margin-bottom:0}
+.fe-p strong{color:var(--ink);font-weight:500}
+.fe-ol,.fe-ul{font-size:13.5px;line-height:1.7;color:var(--ink2);margin:.5rem 0 .75rem;padding-left:1.4rem}
+.fe-ol li,.fe-ul li{margin-bottom:.35rem}
+.fe-callout{border-left:3px solid var(--blue);background:var(--blue-bg);padding:.7rem 1rem;border-radius:0 4px 4px 0;margin:.75rem 0;font-size:13px;line-height:1.6;color:var(--ink2)}
+.fe-callout.amber{border-left-color:#D97706;background:var(--amber-bg)}
+.fe-callout strong{color:var(--ink);font-weight:500}
+.fe-source{font-size:11.5px;color:var(--ink3);padding-top:.75rem;border-top:1px solid var(--rule);margin-top:.75rem}
+.fe-source a{color:var(--blue);text-decoration:none}
+.fe-source a:hover{text-decoration:underline}
+/* Persona framing */
+.ptabs{display:flex;border-bottom:1px solid var(--rule);margin:1.25rem 0 0;overflow-x:auto}
+.ptab{font-size:12px;padding:7px 12px;cursor:pointer;border:none;background:none;color:var(--ink3);border-bottom:2px solid transparent;font-family:var(--sans);transition:all .12s;white-space:nowrap;margin-bottom:-1px}
+.ptab:hover{color:var(--ink)}
+.ptab.active{color:var(--blue);border-bottom-color:var(--blue);font-weight:500}
+.ppanel{display:none}
+.ppanel.active{display:block}
+.pf-card{border:1px solid var(--rule);border-radius:0 0 8px 8px;overflow:hidden;margin-bottom:1.5rem;background:var(--white)}
+.pf-body{padding:1rem 1.25rem}
+.pf-sublabel{font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--ink3);margin-bottom:6px;margin-top:.75rem}
+.pf-sublabel:first-child{margin-top:0}
+.pf-angle{font-size:13px;line-height:1.65;color:var(--ink2);border-left:3px solid var(--rule);padding:.7rem 1rem;background:var(--surface);border-radius:0 4px 4px 0}
+.pf-angle em{font-style:normal;color:var(--ink);font-weight:500}
+/* Persona overview */
+.persona-card{background:var(--white);border:1px solid var(--rule);border-radius:8px;overflow:hidden;margin-bottom:.75rem}
+.pc-header{padding:.85rem 1.25rem;border-bottom:1px solid var(--rule);display:flex;align-items:center;gap:12px}
+.pc-icon{width:32px;height:32px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:14px}
+.pc-name{font-size:14px;font-weight:500;color:var(--ink)}
+.pc-focus{font-size:11px;color:var(--ink3);margin-top:1px}
+.pc-body{padding:.9rem 1.25rem}
+.pc-label{font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--ink3);margin-bottom:5px;margin-top:10px}
+.pc-label:first-child{margin-top:0}
+.dp{display:inline-block;font-size:11px;padding:2px 7px;background:var(--green-bg);color:var(--green);border-radius:3px;margin:2px 3px 2px 0}
+.ap{display:inline-block;font-size:11px;padding:2px 7px;background:var(--red-bg);color:var(--red);border-radius:3px;margin:2px 3px 2px 0}
+/* Voice & tone examples */
+.vt-eg{border-radius:6px;padding:.85rem 1rem;font-size:13px;line-height:1.6;margin-bottom:.5rem}
+.vt-eg.bad{background:var(--red-bg);border-left:3px solid #FCA5A5;color:var(--ink2)}
+.vt-eg.good{background:var(--green-bg);border-left:3px solid #6EE7B7;color:var(--ink2)}
+.vt-marker{font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;margin-bottom:4px;display:block}
+.vt-marker.bad{color:var(--red)}
+.vt-marker.good{color:var(--green)}
+/* Tables */
+.data-table{width:100%;border-collapse:collapse;font-size:13px;margin:1rem 0 1.5rem}
+.data-table th{text-align:left;font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--ink3);padding:8px 12px;background:var(--bg);border-bottom:1px solid var(--rule)}
+.data-table td{padding:10px 12px;border-bottom:1px solid var(--rule);color:var(--ink2);vertical-align:top;font-size:13px}
+.data-table tr:last-child td{border-bottom:none}
+.type-tag{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:3px;white-space:nowrap}
+.avoid-pill{display:inline-block;font-size:11px;padding:2px 7px;background:var(--red-bg);color:var(--red);border-radius:3px;margin:2px 3px 2px 0}
+/* Checklist */
+.checklist{margin:.75rem 0}
+.check-item{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid var(--rule);font-size:13px;color:var(--ink2);line-height:1.5}
+.check-item:last-child{border-bottom:none}
+.check-box{width:16px;height:16px;border:1.5px solid var(--rule);border-radius:3px;flex-shrink:0;margin-top:2px}
+.stream-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:3px;font-size:10px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;margin-bottom:.75rem}
+.sb-recency{background:var(--amber-bg);color:var(--amber);border:1px solid #FDE68A}
+.sb-guide{background:var(--blue-bg);color:var(--blue);border:1px solid #C7D2FE}
 </style>
 </head>
 <body>
@@ -170,604 +152,677 @@ p { font-size: 14px; line-height: 1.7; color: var(--ink-2); margin-bottom: 1rem;
     <span class="brand">Suger Intelligence</span>
     <span class="badge">Writing Guide</span>
   </div>
-  <div class="topbar-right">Internal · <span>For Claude Code agents &amp; content team</span></div>
+  <div class="topbar-right">Owned by <span>Dia Mercado</span> · Working framework</div>
 </header>
 
 <div class="layout">
   <nav class="sidenav">
-    <div class="nav-section-label">Overview</div>
-    <div class="nav-item active" onclick="showSection('overview', this)">The one rule</div>
-    <div class="nav-item" onclick="showSection('tone', this)">Tone &amp; voice</div>
+    <div class="nav-part">Part 1 — Before you write</div>
+    <div class="nav-item active" onclick="show('streams',this)">Output streams &amp; types</div>
+    <div class="nav-item" onclick="show('reader',this)">Know your reader</div>
 
-    <div class="nav-divider"></div>
-    <div class="nav-section-label">Content types</div>
-    <div class="nav-item" onclick="showSection('what-changed', this)">⚡ What Changed</div>
-    <div class="nav-item" onclick="showSection('deep-dive', this)">📖 Deep Dive</div>
-    <div class="nav-item" onclick="showSection('market-pulse', this)">📊 Market Pulse</div>
-    <div class="nav-item" onclick="showSection('news', this)">🗞 Latest News</div>
+    <div class="nav-part">Part 2 — How to write</div>
+    <div class="nav-item" onclick="show('voice',this)">Voice &amp; tone</div>
+    <div class="nav-item" onclick="show('format',this)">Formatting rules</div>
 
-    <div class="nav-divider"></div>
-    <div class="nav-section-label">Personas</div>
-    <div class="nav-item" onclick="showSection('personas', this)">All personas</div>
+    <div class="nav-part">Part 3 — Content types</div>
+    <div class="nav-label">Recency Feed</div>
+    <div class="nav-item" onclick="show('action',this)">⚠️ Action Required</div>
+    <div class="nav-item" onclick="show('new',this)">✨ What's New</div>
+    <div class="nav-item" onclick="show('update',this)">🔄 Policy Update</div>
+    <div class="nav-label">Universal Guide</div>
+    <div class="nav-item" onclick="show('concept',this)">📖 Concept</div>
+    <div class="nav-item" onclick="show('ref',this)">📋 Reference</div>
+    <div class="nav-item" onclick="show('playbook',this)">🗺 Playbook</div>
 
-    <div class="nav-divider"></div>
-    <div class="nav-section-label">Reference</div>
-    <div class="nav-item" onclick="showSection('tagging', this)">Tagging rules</div>
-    <div class="nav-item" onclick="showSection('checklist', this)">Quality checklist</div>
+    <div class="nav-part">Part 4 — Reference</div>
+    <div class="nav-item" onclick="show('newsletter',this)">Newsletter voice</div>
+    <div class="nav-item" onclick="show('checklist',this)">Quality checklist</div>
   </nav>
 
   <main class="main">
 
-    <!-- OVERVIEW -->
-    <div class="section active" id="section-overview">
-      <div class="page-header">
-        <div class="page-eyebrow">Suger Intelligence · Writing Guideline v1</div>
-        <h1 class="page-title">The one rule that<br><em>overrides everything else</em></h1>
-        <p class="page-desc">This guideline is used by AI agents generating content for the Suger Intelligence newsletter. Every piece of content produced must follow these rules to ensure it is relevant, readable, and actionable for the specific persona reading it.</p>
-      </div>
-
-      <div class="callout">
-        <div class="callout-label">Core principle</div>
-        <div class="callout-text"><strong>Never describe what something is without telling the reader what to do with that information.</strong> Every article, update, or section must answer the reader's implicit question: "Why does this matter to me, and what should I do next?"</div>
+    <!-- STREAMS & TYPES -->
+    <div class="section active" id="s-streams">
+      <div class="pg-header">
+        <div class="pg-eye">Part 1 · Before you write</div>
+        <h1 class="pg-title">Output streams<br><em>&amp; content types</em></h1>
+        <p class="pg-desc">This is the v1 writing guide for Suger Intelligence. It is a working document, not a final spec. Read the status note below before using it.</p>
       </div>
 
       <div class="callout amber">
-        <div class="callout-label">How to test it — pass/fail</div>
-        <div class="callout-text">Every paragraph must include at least one of the following. If none are present, the paragraph fails review:<br><br>
-        <strong>Impact on role</strong> — how this affects the reader's specific function<br>
-        <strong>Operational change</strong> — what breaks, improves, or works differently<br>
-        <strong>Recommended action</strong> — what the reader should do next<br>
-        <strong>Risk or implication</strong> — what happens if they ignore this
+        <div class="callout-label">⚠️ Status — working framework</div>
+        <div class="callout-text">
+          <strong>What this guide covers:</strong> voice and tone, writing principles, formatting rules, a provisional set of content types derived from observed hyperscaler content patterns, and persona framing guidance.<br><br>
+          <strong>What is still TBD:</strong> Content types are not finalized. They reflect patterns observed from the automation's sources — they will evolve as the team publishes more issues and learns what resonates. The newsletter section structure (section order, layout, card rules) is pending Daniela's UX Outline, which will inform a future iteration of this guide.<br><br>
+          <strong>Use this as a foundation.</strong> The voice, tone, and persona framing principles are stable. The content type templates are a starting point — treat them as guidance, not fixed rules.
         </div>
       </div>
 
-      <h2>Why this exists</h2>
-      <p>Suger's readers are busy. They have global purview across multiple clouds, multiple teams, and multiple priorities. They don't have time to read an update and figure out on their own why it matters to them. That work is ours to do, not theirs.</p>
-      <p>The goal of every piece of content is to make the reader feel like someone who actually understands their job filtered this information specifically for them.</p>
-
-      <h2>What this is not</h2>
+      <h2>The three output streams</h2>
       <div class="rule-list">
-        <div class="rule-item"><div class="rule-x">✕</div>A recap of hyperscaler press releases</div>
-        <div class="rule-item"><div class="rule-x">✕</div>A collection of links with brief descriptions</div>
-        <div class="rule-item"><div class="rule-x">✕</div>Content for everyone, personalized for no one</div>
-        <div class="rule-item"><div class="rule-x">✕</div>A blog that publishes whenever something interesting happens</div>
+        <div class="rule-item"><div style="flex-shrink:0;font-size:13px;font-weight:600;color:var(--ink)">Universal Guide</div><div>A living knowledge base organized around a maturity curve (101 → 201). Covers foundational and intermediate concepts Suger customers need to navigate hyperscaler partnerships. Mostly static — updated when rules or programs change. The anchor everything else points back to.</div></div>
+        <div class="rule-item"><div style="flex-shrink:0;font-size:13px;font-weight:600;color:var(--ink)">Recency Feed</div><div>Surfaces what changed since the last snapshot — new features, policy changes, enforcement deadlines, fee updates. Time-sensitive and sourced.</div></div>
+        <div class="rule-item"><div style="flex-shrink:0;font-size:13px;font-weight:600;color:var(--ink)">Newsletter</div><div>Monthly publication assembled from both streams. Roughly 50% recency updates, 50% evergreen pulls from the Universal Guide. Designed to be worth reading and to drive readers back to the Guide.</div></div>
       </div>
 
-      <h2>What this is</h2>
-      <div class="rule-list">
-        <div class="rule-item"><div class="rule-check">✓</div>A weekly intelligence briefing that tells each reader exactly what changed, what it means for their role, and what to do next</div>
-        <div class="rule-item"><div class="rule-check">✓</div>A living curriculum that helps readers advance along the marketplace maturity curve</div>
-        <div class="rule-item"><div class="rule-check">✓</div>A scaled CS tool — the thing that answers questions before customers have to ask them</div>
-      </div>
-
-      <h2>Content types at a glance</h2>
-      <table class="tag-table">
-        <thead><tr><th>Type</th><th>Purpose</th><th>Length</th><th>Frequency</th></tr></thead>
+      <h2>Content types</h2>
+      <table class="data-table">
+        <thead><tr><th>Content type</th><th>Stream</th><th>What it covers</th></tr></thead>
         <tbody>
-          <tr><td>⚡ What Changed</td><td>Confirmed, sourced updates with operational impact</td><td>2–3 sentences per item</td><td>Weekly</td></tr>
-          <tr><td>📖 Deep Dive</td><td>101–201 curriculum concept, always closed with a next action</td><td>400–600 words</td><td>1 per issue</td></tr>
-          <tr><td>📊 Market Pulse</td><td>One data point from the broader market, connected to the reader's work</td><td>3–5 sentences</td><td>1 per issue</td></tr>
-          <tr><td>🗞 Latest News</td><td>Forward-looking developments that may shift strategy thinking</td><td>150–200 words</td><td>1–2 per issue</td></tr>
+          <tr><td><span class="type-tag ft-action">Action Required</span></td><td>Recency</td><td>A change with a deadline the reader must act on before a specific date</td></tr>
+          <tr><td><span class="type-tag ft-new">What's New</span></td><td>Recency</td><td>A new capability the reader can now use</td></tr>
+          <tr><td><span class="type-tag ft-policy">Policy Update</span></td><td>Recency</td><td>A rule, fee, or requirement that changed</td></tr>
+          <tr><td><span class="type-tag ft-concept">Concept</span></td><td>Universal Guide</td><td>Explains what something is and why it matters — always closes with a next action</td></tr>
+          <tr><td><span class="type-tag ft-ref">Reference</span></td><td>Universal Guide</td><td>Current rules, fees, or eligibility stated as factual reference</td></tr>
+          <tr><td><span class="type-tag ft-playbook">Playbook</span></td><td>Universal Guide</td><td>Step-by-step guidance for one workflow, written for one persona</td></tr>
         </tbody>
       </table>
     </div>
 
-    <!-- TONE -->
-    <div class="section" id="section-tone">
-      <div class="page-header">
-        <div class="page-eyebrow">Voice &amp; style</div>
-        <h1 class="page-title">Tone &amp; voice</h1>
+    <!-- KNOW YOUR READER -->
+    <div class="section" id="s-reader">
+      <div class="pg-header">
+        <div class="pg-eye">Part 1 · Before you write</div>
+        <h1 class="pg-title">Know your reader</h1>
+        <p class="pg-desc">Before writing a single sentence, be clear on who is reading and where they are on the learning curve. The same update lands completely differently for someone with five years of co-sell experience vs. someone in their first week with a marketplace listing.</p>
       </div>
 
-      <h3>The four principles</h3>
+      <h2>The maturity curve</h2>
       <div class="rule-list">
-        <div class="rule-item"><div class="rule-check">✓</div><div><strong style="color:var(--ink)">Professional but plain.</strong> Write like a smart colleague explaining something over Slack, not a press release.</div></div>
-        <div class="rule-item"><div class="rule-check">✓</div><div><strong style="color:var(--ink)">Direct.</strong> Lead with the most important thing. Don't bury the point in context.</div></div>
-        <div class="rule-item"><div class="rule-check">✓</div><div><strong style="color:var(--ink)">Grounded.</strong> No hype. No filler words. Use concrete numbers and specifics instead of adjectives.</div></div>
-        <div class="rule-item"><div class="rule-check">✓</div><div><strong style="color:var(--ink)">Empathetic.</strong> Assume the reader is busy, has global coverage, and is not an expert in everything.</div></div>
+        <div class="rule-item">
+          <div style="flex-shrink:0;width:36px;height:36px;border-radius:50%;background:var(--blue-bg);color:var(--blue);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center">101</div>
+          <div><strong style="color:var(--ink)">New to the space.</strong> Just started or evaluating cloud marketplace. They may not know what ACE, MACC, committed spend, or private offer mean. Every acronym needs defining. Every concept needs grounding in a real scenario they recognize.</div>
+        </div>
+        <div class="rule-item">
+          <div style="flex-shrink:0;width:36px;height:36px;border-radius:50%;background:var(--green-bg);color:var(--green);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center">201</div>
+          <div><strong style="color:var(--ink)">Active and operational.</strong> Has live listings, running co-sell programs. Knows the basics. Needs tactical depth, edge cases, and optimization guidance — not definitions of things they already know.</div>
+        </div>
       </div>
 
-      <h3>Words to avoid by default</h3>
-      <p style="font-size:13px;color:var(--ink-3);margin-bottom:.75rem">Avoid these unless absolutely necessary (e.g. a direct quote, official product name, or benchmarking context where the word is the most precise option). When in doubt, replace with a specific number or concrete description instead.</p>
-      <div style="margin-bottom:1.5rem">
-        <span class="avoid-pill">exciting</span><span class="avoid-pill">robust</span><span class="avoid-pill">game-changing</span><span class="avoid-pill">transformative</span><span class="avoid-pill">seamlessly</span><span class="avoid-pill">cutting-edge</span><span class="avoid-pill">powerful</span><span class="avoid-pill">innovative</span><span class="avoid-pill">leverage</span><span class="avoid-pill">utilize</span><span class="avoid-pill">deep dive</span><span class="avoid-pill">in today's landscape</span>
+      <div class="callout">
+        <div class="callout-label">Default rule</div>
+        <div class="callout-text"><strong>When in doubt, write for the 101 reader.</strong> Experienced readers can skim definitions they already know. Newcomers cannot fill gaps they do not know exist.</div>
       </div>
 
-      <h3>Patterns to avoid</h3>
+      <h2>The personas</h2>
+      <table class="data-table">
+        <thead><tr><th>Persona</th><th>What they care about</th><th>Their core pain</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Partnerships &amp; Alliances</strong></td><td>Partner attach rate, co-sell velocity, indirect revenue</td><td>Co-selling is hard to operationalize and track manually</td></tr>
+          <tr><td><strong>Sales (AEs)</strong></td><td>Closing deals fast, no new tools</td><td>Friction in the sales cycle slows everything down</td></tr>
+          <tr><td><strong>Finance &amp; Deal Desk</strong></td><td>Quote-to-cash, revenue recognition, reconciliation</td><td>Marketplace billing is complex and the ERP was not built for it</td></tr>
+          <tr><td><strong>Sales Operations &amp; Biz Tech</strong></td><td>Process consistency, CRM hygiene, integration stability</td><td>Marketplaces add workflows that create sprawl</td></tr>
+        </tbody>
+      </table>
+      <p>A piece of content may be relevant to multiple personas, but write from the perspective of the one who needs to act on it most urgently. Persona framing is covered in detail in each content type section.</p>
+    </div>
+
+    <!-- VOICE & TONE -->
+    <div class="section" id="s-voice">
+      <div class="pg-header">
+        <div class="pg-eye">Part 2 · How to write</div>
+        <h1 class="pg-title">Voice &amp; tone</h1>
+        <p class="pg-desc">These principles apply to every piece of content in every stream. They are not suggestions — they are what separates useful content from a press release rewrite.</p>
+      </div>
+
+      <h2>Lead with what the reader gets, not what happened</h2>
+      <p>Write from the reader's perspective, not from the hyperscaler's announcement perspective. The shift is from <strong>update-first</strong> to <strong>reader-first</strong>.</p>
+      <div class="vt-eg bad"><span class="vt-marker bad">❌ Update-first</span>AWS launched Express Private Offers, a new feature that allows sellers to predefine custom pricing in the marketplace.</div>
+      <div class="vt-eg good"><span class="vt-marker good">✅ Reader-first</span>Sales teams can now send custom-priced deals in minutes instead of days. AWS no longer requires manual back-and-forth for every custom offer.</div>
+      <p>Ask before every opening sentence: <em>"Am I announcing something, or am I telling this person what changed for them?"</em></p>
+
+      <h2>Write for someone brilliant who is new to this</h2>
+      <p>Assume your reader is smart, experienced in their own function, and completely new to cloud marketplace. They have never heard of ACE, MACC, private offers, or committed spend. They will not Google a term — they will stop reading.</p>
+
+      <h3>Define every acronym on first use</h3>
+      <div class="vt-eg bad"><span class="vt-marker bad">❌ Undefined acronym</span>MACC eligibility is required to draw from committed Azure spend.</div>
+      <div class="vt-eg good"><span class="vt-marker good">✅ Defined on first use</span>MACC (Microsoft Azure Consumption Commitment) eligibility is required. MACC is a pre-committed budget that large enterprise buyers sign with Microsoft — once your product qualifies, buyers can use that existing budget to pay for it, which speeds up procurement significantly.</div>
+
+      <h3>Bridge technical terms to plain language</h3>
+      <div class="vt-eg bad"><span class="vt-marker bad">❌ Assumes context</span>Marketplace Channel Private Offers (MCPO) now qualify for 100% commit drawdown.</div>
+      <div class="vt-eg good"><span class="vt-marker good">✅ Bridges the concept</span>When a buyer purchases your product through a channel partner on Google Cloud Marketplace, that deal can now count toward the buyer's committed Google Cloud spending budget — something that was not allowed before.</div>
+
+      <div class="callout amber">
+        <div class="callout-label">💡 The final test</div>
+        <div class="callout-text">Before finalizing any entry, read it as if you have never heard of cloud marketplace. <strong>If you would need to Google a word or phrase to know what to do next, the entry is not ready.</strong></div>
+      </div>
+
+      <h2>Keep it plain and direct</h2>
+      <p>Use simple, everyday language. Suger's readers deal with enough complexity in cloud marketplaces — the writing should not add to it.</p>
       <div class="rule-list">
-        <div class="rule-item"><div class="rule-x">✕</div>Opening with "This article will cover..." or "In this piece, we explore..."</div>
-        <div class="rule-item"><div class="rule-x">✕</div>Describing a feature without explaining its impact on the reader</div>
-        <div class="rule-item"><div class="rule-x">✕</div>Passive voice — say who did what</div>
-        <div class="rule-item"><div class="rule-x">✕</div>Jargon on first use without a plain-language explanation</div>
-        <div class="rule-item"><div class="rule-x">✕</div>Generic intros that could apply to any article</div>
+        <div class="rule-item"><div class="rule-check">✓</div>Use plain verbs: "check," "update," "submit," "review" — not "leverage," "utilize," or "operationalize"</div>
+        <div class="rule-item"><div class="rule-check">✓</div>One idea per sentence</div>
+        <div class="rule-item"><div class="rule-check">✓</div>Short paragraphs — 2–3 sentences before a line break</div>
+        <div class="rule-item"><div class="rule-check">✓</div>Active voice always: say who does what</div>
+      </div>
+
+      <div class="eg-grid">
+        <div class="eg-card bad"><div class="eg-label">❌ Passive</div>The offer is pushed to AWS Marketplace by Suger.<br><br>The deadline must be met by all API integration teams.</div>
+        <div class="eg-card good"><div class="eg-label">✅ Active</div>Suger pushes the offer to AWS Marketplace.<br><br>API integration teams must meet this deadline.</div>
+      </div>
+
+      <h2>Explain the "why" — but only when it matters</h2>
+      <p>Context is only useful when it helps the reader make a decision, avoid a mistake, or understand a restriction. Skip it for obvious steps.</p>
+      <p><strong>Add context when:</strong> a step is counter-intuitive, an action is irreversible, a restriction comes from a hyperscaler, or a timing constraint will catch readers off guard.</p>
+      <div class="vt-eg bad"><span class="vt-marker bad">❌ No context for a high-stakes step</span>Set the usage dimension price to $0.01.</div>
+      <div class="vt-eg good"><span class="vt-marker good">✅ Explains the why</span>Set the usage dimension price to $0.01. Once a listing is live, AWS prevents changes to pricing dimensions. This placeholder lets you bill overages later without creating an entirely new listing.</div>
+
+      <h2>No hype, no superlatives</h2>
+      <p>Remove any language that sounds like a marketing announcement. Users want clear, trustworthy information. Hype reduces trust and creates unrealistic expectations.</p>
+      <div style="margin-bottom:1rem">
+        <span class="avoid-pill">exciting</span><span class="avoid-pill">powerful</span><span class="avoid-pill">game-changing</span><span class="avoid-pill">seamlessly</span><span class="avoid-pill">revolutionary</span><span class="avoid-pill">robust</span><span class="avoid-pill">transformative</span><span class="avoid-pill">innovative</span><span class="avoid-pill">best-in-class</span><span class="avoid-pill">cutting-edge</span>
+      </div>
+      <div class="vt-eg bad"><span class="vt-marker bad">❌ Hype</span>This powerful new feature seamlessly transforms your co-sell workflow.</div>
+      <div class="vt-eg good"><span class="vt-marker good">✅ Specific</span>This removes the 3–5 day delay between agreeing on a deal and issuing a formal custom offer.</div>
+
+      <h2>Be consistent with terminology</h2>
+      <p>Use the same term for the same concept every time. When introducing a hyperscaler-specific term, bridge it to the plain-language equivalent first.</p>
+      <div class="vt-eg good"><span class="vt-marker good">✅ Bridge the terms</span>Check the active Entitlement in Suger (which appears as an "Agreement" in your AWS console).</div>
+
+      <h2>Anticipate what the reader does not know</h2>
+      <p>Flag restrictions that come from the hyperscaler, not Suger. Set timing expectations. Warn about steps that block the whole workflow if skipped. Note common mistakes before the step where they happen, not after.</p>
+    </div>
+
+    <!-- FORMATTING RULES -->
+    <div class="section" id="s-format">
+      <div class="pg-header">
+        <div class="pg-eye">Part 2 · How to write</div>
+        <h1 class="pg-title">Formatting rules</h1>
+      </div>
+
+      <h2>Use callouts for what cannot be missed</h2>
+      <p>Callouts pull critical information out of the flow. Limit to one callout per section — if everything is flagged, nothing stands out. Always place a callout before the step it relates to, not after.</p>
+
+      <div class="callout" style="margin-bottom:.75rem">
+        <div class="callout-label">📌 Note</div>
+        <div class="callout-text">Clarifies expected behavior, normal delays, or extra context the reader might want but does not need to act on immediately.</div>
+      </div>
+      <div class="callout green" style="margin-bottom:.75rem">
+        <div class="callout-label">💡 Tip</div>
+        <div class="callout-text">Suggests a best practice or shortcut that makes the workflow easier.</div>
+      </div>
+      <div class="callout amber" style="margin-bottom:1.5rem">
+        <div class="callout-label">⚠️ Warning</div>
+        <div class="callout-text">Highlights a critical prerequisite, an irreversible action, or a step that will break the workflow if missed.</div>
+      </div>
+
+      <h2>Bold for things the reader needs to find</h2>
+      <p>Bold points the reader's eye to buttons, tabs, field names, and key terms they need to find on screen or in a decision.</p>
+      <div class="rule-list">
+        <div class="rule-item"><div class="rule-check">✓</div>UI buttons, tabs, field names: "Click <strong>New Private Offer</strong>"</div>
+        <div class="rule-item"><div class="rule-check">✓</div>Key terms on first definition</div>
+        <div class="rule-item"><div class="rule-x">✕</div>General emphasis or sentences you want to "stand out"</div>
+        <div class="rule-item"><div class="rule-x">✕</div>Company names (AWS, Suger) unless they are a button or menu name</div>
+      </div>
+
+      <h2>Lists: numbered for sequence, bullets for options</h2>
+      <div class="rule-list">
+        <div class="rule-item"><div class="rule-check">✓</div><strong style="color:var(--ink)">Numbered lists</strong> — when order matters: steps, prerequisites, ranked items</div>
+        <div class="rule-item"><div class="rule-check">✓</div><strong style="color:var(--ink)">Bullet lists</strong> — when order does not matter: options, characteristics, related items</div>
+      </div>
+      <p>Every item in a list must follow the same grammatical structure. If items start with verbs, all items start with verbs.</p>
+      <div class="eg-grid">
+        <div class="eg-card bad"><div class="eg-label">❌ Not parallel</div>Go to the Offers section.<br>Clicking New Private Offer.<br>You should select a product.<br>Now enter the pricing info.</div>
+        <div class="eg-card good"><div class="eg-label">✅ Parallel</div>Go to the Offers section.<br>Click <strong>New Private Offer</strong>.<br>Select a product.<br>Enter the pricing info.</div>
+      </div>
+
+      <h2>Paragraph and sentence length</h2>
+      <div class="rule-list">
+        <div class="rule-item"><div class="rule-check">✓</div>2–3 sentences per paragraph. Break before it becomes a wall.</div>
+        <div class="rule-item"><div class="rule-check">✓</div>One idea per sentence.</div>
+        <div class="rule-item"><div class="rule-x">✕</div>If a sentence needs a semicolon to hold two ideas together, split it into two sentences.</div>
       </div>
     </div>
 
-    <!-- WHAT CHANGED -->
-    <div class="section" id="section-what-changed">
-      <div class="page-header">
-        <div class="page-eyebrow">Content type · Recency</div>
-        <h1 class="page-title">⚡ What Changed</h1>
-        <p class="page-desc">Confirmed updates from AWS, Azure, and GCP that affect how users operate on marketplace. The most time-sensitive section — accuracy over speed.</p>
+    <!-- ACTION REQUIRED -->
+    <div class="section" id="s-action">
+      <div class="pg-header">
+        <div class="pg-eye">Part 3 · Recency Feed</div>
+        <h1 class="pg-title">⚠️ Action Required</h1>
+        <p class="pg-desc">A change with a specific deadline. The reader must do something before a stated date or face a concrete consequence — an integration breaks, eligibility lapses, or access gets blocked.</p>
       </div>
+      <span class="stream-badge sb-recency">Recency Feed · Newsletter</span>
 
-      <div class="callout amber">
-        <div class="callout-label">Recency rule</div>
-        <div class="callout-text">Only include <strong>confirmed changes</strong> with a source and date. Never speculation. If it can't be cited, it doesn't go here.</div>
-      </div>
-
-      <h3>Rules</h3>
+      <h3>Required elements — all four</h3>
       <div class="rule-list">
-        <div class="rule-item"><div class="rule-check">✓</div>Lead with the cloud provider and what changed in the first sentence</div>
-        <div class="rule-item"><div class="rule-check">✓</div>Second sentence: what this means operationally for the reader</div>
-        <div class="rule-item"><div class="rule-check">✓</div>Third sentence (optional): what the reader should do about it</div>
-        <div class="rule-item"><div class="rule-check">✓</div>Always include source name, date, and link</div>
-        <div class="rule-item"><div class="rule-x">✕</div>Never speculate — if it's not confirmed and sourced, skip it</div>
-      </div>
-
-      <h3>Minimum content completeness</h3>
-      <p style="font-size:13px;color:var(--ink-3);margin-bottom:.75rem">Every What Changed entry must cover all four of these. An entry that skips any of them fails review, regardless of length.</p>
-      <div class="rule-list">
-        <div class="rule-item"><div class="rule-check">1</div><div><strong style="color:var(--ink)">What changed</strong> — the specific fact: feature, policy, program, or requirement</div></div>
-        <div class="rule-item"><div class="rule-check">2</div><div><strong style="color:var(--ink)">Who it affects</strong> — the role or system this touches (not just "sellers" or "partners" in the abstract)</div></div>
-        <div class="rule-item"><div class="rule-check">3</div><div><strong style="color:var(--ink)">Operational impact</strong> — what concretely breaks, improves, or changes in their workflow</div></div>
-        <div class="rule-item"><div class="rule-check">4</div><div><strong style="color:var(--ink)">Optional action</strong> — what to do, check, or monitor (omit only if truly nothing is needed)</div></div>
-      </div>
-      <div class="callout amber" style="margin-bottom:1.5rem">
-        <div class="callout-label">Shallow entry — fails completeness</div>
-        <div class="callout-text">"AWS updated feature X. This improves the seller experience." — passes the old rules but fails completeness. It names the change but skips who it affects and what operationally changes.</div>
+        <div class="rule-item"><div class="rule-num">1</div><div><strong style="color:var(--ink)">The deadline</strong> — exact date in the first sentence</div></div>
+        <div class="rule-item"><div class="rule-num">2</div><div><strong style="color:var(--ink)">The consequence</strong> — what breaks, lapses, or gets blocked after the deadline</div></div>
+        <div class="rule-item"><div class="rule-num">3</div><div><strong style="color:var(--ink)">Who is affected</strong> — specific role or system, not "partners" or "users"</div></div>
+        <div class="rule-item"><div class="rule-num">4</div><div><strong style="color:var(--ink)">What to do</strong> — concrete action before the reader has to scroll</div></div>
       </div>
 
       <h3>Template</h3>
-      <div class="template-block">
-<span class="c-green">// Sentence 1: who did what</span>
-<span class="c-blue">[Cloud Provider]</span> <span class="c-yellow">[changed / launched / updated]</span> <span class="c-blue">[specific thing]</span>.
+      <div class="template">
+<span class="c-blue">[Cloud Provider]</span> is [enforcing / requiring / sunsetting] <span class="c-orange">[change — plain language]</span> on <span class="c-yellow">[exact date]</span>.
 
-<span class="c-green">// Sentence 2: operational impact</span>
-This means <span class="c-orange">[what the reader can now do / no longer has to do / needs to check]</span>.
+After this date, <span class="c-orange">[specific consequence — what breaks or gets blocked]</span>.
+This affects <span class="c-orange">[specific role or system]</span>.
 
-<span class="c-green">// Sentence 3 (optional): next action or watch-for</span>
-<span class="c-orange">[What to do next, or what to watch for.]</span>
+To prepare: <span class="c-orange">[numbered steps, or a single clear action]</span>.
 
-Source: <span class="c-orange">[Publication name · Date · URL]</span>
+Source: <span class="c-orange">[Publication · Date · URL]</span>
       </div>
 
-      <h3>Good vs bad</h3>
-      <div class="example-grid">
-        <div class="example-card good">
-          <div class="example-label">✓ Good</div>
-          <div class="example-text">AWS launched Express Private Offers at re:Invent 2025, letting sellers predefine custom pricing the marketplace automatically surfaces to eligible buyers. Deals that previously took weeks can now be issued in minutes — removing a major bottleneck for sellers managing high deal volume.</div>
+      <h3>Full example</h3>
+      <div class="full-eg">
+        <div class="fe-header">
+          <span class="fe-src">Source: Microsoft Marketplace Partner Digest · April 2026</span>
+          <div class="fe-meta"><span class="fe-type ft-action">Action Required</span><span class="fe-cloud cloud-azure">Azure</span></div>
         </div>
-        <div class="example-card bad">
-          <div class="example-label">✕ Bad</div>
-          <div class="example-text">AWS has announced exciting new features for their marketplace platform that will enhance the partner ecosystem experience and streamline the private offer process for sellers.</div>
-        </div>
-      </div>
-
-      <h3>Real examples</h3>
-
-      <div class="real-example">
-        <div class="re-header"><span class="re-label">Example 1</span><span class="re-cloud cloud-aws">AWS</span></div>
-        <div class="re-body">
-          <p class="re-text">AWS launched Express Private Offers at re:Invent 2025, letting sellers predefine custom pricing that the marketplace automatically surfaces to eligible buyers. Deals that previously took weeks of back-and-forth negotiation can now be issued in minutes — which removes a major closing-cycle bottleneck for sellers managing high deal volume.</p>
-          <div class="re-source">Source: <a href="https://labra.io/aws-reinvent-2025-recap/" target="_blank">Labra</a> · December 10, 2025</div>
+        <div class="fe-body">
+          <div class="fe-headline">Partner Center API integrations break without MFA — act before April 1, 2026</div>
+          <p class="fe-p">Microsoft began enforcing multi-factor authentication (MFA) for all Partner Center API calls using app + user authentication, effective April 1, 2026. MFA is a security method that verifies your identity with a second step — like an authenticator app code — in addition to a password.</p>
+          <p class="fe-p">Any API request made without a valid MFA token now returns a 401 error and is blocked. This affects Biz Tech and Sales Operations teams with automated integrations between their CRM and Partner Center — for example, workflows that sync marketplace offer status or share co-sell data automatically. It does not affect integrations using app-only authentication.</p>
+          <p class="fe-p">All existing Partner Center APIs already support MFA tokens, so this is a configuration update, not a rebuild. To prepare:</p>
+          <ol class="fe-ol">
+            <li>Audit all Partner Center API integrations using app + user authentication</li>
+            <li>Update those integrations to send a valid MFA token with each request</li>
+            <li>Test in a sandbox environment before March 31</li>
+          </ol>
+          <div class="fe-source">Source: <a href="https://techcommunity.microsoft.com/blog/marketplace-blog/microsoft-marketplace-partner-digest--april-2026/4510353" target="_blank">Microsoft Marketplace Partner Digest</a> · April 2026</div>
         </div>
       </div>
 
-      <div class="real-example">
-        <div class="re-header"><span class="re-label">Example 2</span><span class="re-cloud cloud-gcp">GCP</span></div>
-        <div class="re-body">
-          <p class="re-text">Google Cloud updated its Marketplace Channel Private Offers (MCPO) policy starting June 9, 2025: qualifying software purchases through authorized channel partners now count 100% toward a buyer's committed Google Cloud spend, capped at 25% of their total commitment. Previously, channel-sold purchases were not eligible for commit drawdown — so deals that went through a partner couldn't draw from a customer's existing cloud budget.</p>
-          <div class="re-source">Source: <a href="https://cloud.google.com/blog/topics/partners/upgrades-to-google-cloud-marketplace-for-partners" target="_blank">Google Cloud Blog</a> · May 15, 2025</div>
-        </div>
+      <h3>Persona framing</h3>
+      <div class="ptabs" id="tabs-action">
+        <button class="ptab active" onclick="P('action','biztech',this)">Biz Tech &amp; Sales Ops</button>
+        <button class="ptab" onclick="P('action','partnerships',this)">Partnerships</button>
+        <button class="ptab" onclick="P('action','sales',this)">Sales AEs</button>
       </div>
-
-      <h3>Persona angles for What Changed</h3>
-      <p style="font-size:13px;color:var(--ink-3);margin-bottom:1rem">The same update — GCP MCPO 100% commit drawdown — written for each role.</p>
-
-      <div class="persona-tabs" id="tabs-changed">
-        <button class="ptab active" onclick="switchPersona('changed','partnerships',this)">Partnerships</button>
-        <button class="ptab" onclick="switchPersona('changed','sales',this)">Sales AEs</button>
-        <button class="ptab" onclick="switchPersona('changed','finance',this)">Finance</button>
-        <button class="ptab" onclick="switchPersona('changed','salesops',this)">Sales Ops</button>
-        <button class="ptab" onclick="switchPersona('changed','biztech',this)">Biz Tech</button>
-      </div>
-      <div id="changed-partnerships" class="persona-panel active">
-        <div class="angle-card"><div class="ac-head"><span class="ac-icon">🤝</span><span class="ac-name">Partnerships &amp; Alliances — frame around channel activation and co-sell</span></div><div class="ac-body">Your channel partners can now use GCP committed spend as a selling point when closing through the channel. Customers spending through a partner can still draw down their committed Google Cloud budget — <strong>which removes one of the most common channel objections in enterprise deals.</strong></div></div>
-      </div>
-      <div id="changed-sales" class="persona-panel">
-        <div class="angle-card"><div class="ac-head"><span class="ac-icon">💼</span><span class="ac-name">Sales AEs — frame around deal speed and budget unlocking</span></div><div class="ac-body">If a buyer has committed GCP spend and prefers to go through a channel partner, they no longer lose that committed budget credit. <strong>That removes a common procurement objection late in the deal cycle</strong> — route through the partner without the buyer giving up their cloud commitment benefits.</div></div>
-      </div>
-      <div id="changed-finance" class="persona-panel">
-        <div class="angle-card"><div class="ac-head"><span class="ac-icon">📊</span><span class="ac-name">Finance &amp; Deal Desk — frame around rates and reconciliation</span></div><div class="ac-body">GCP channel deals now carry 100% commit drawdown on the final offer price, capped at 25% of the customer's total commitment. <strong>If you're modeling committed spend drawdown for GCP channel transactions, update your assumptions from partial to full drawdown eligibility</strong> as of June 9, 2025.</div></div>
-      </div>
-      <div id="changed-salesops" class="persona-panel">
-        <div class="angle-card"><div class="ac-head"><span class="ac-icon">⚙️</span><span class="ac-name">Sales Operations — frame around process and CRM workflow</span></div><div class="ac-body">GCP channel private offers now count toward committed spend drawdown. <strong>If your CRM tracks committed spend eligibility as a deal attribute, review whether channel deals are correctly flagged under the new policy</strong> — this changes how you categorize and report GCP channel transactions.</div></div>
-      </div>
-      <div id="changed-biztech" class="persona-panel">
-        <div class="angle-card"><div class="ac-head"><span class="ac-icon">🔧</span><span class="ac-name">Biz Tech &amp; Admins — frame around data, reporting, and system implications</span></div><div class="ac-body">GCP now surfaces ISV disbursement and customer incremental insights reports directly in BigQuery via the Producer Portal. <strong>If your team is already pulling GCP marketplace data for reporting or visualization, this removes the need for manual exports</strong> and gives you a direct connector for your existing data workflows.</div></div>
+      <div class="pf-card">
+        <div id="action-biztech" class="ppanel active"><div class="pf-body">
+          <div class="pf-sublabel">Lead with what breaks in their system</div>
+          <div class="pf-angle">This affects any automated integration that connects your CRM to Partner Center using app + user authentication. Check sync workflows, alert triggers, and any backend process calling the Partner Center API — <em>they fail after April 1 without the MFA token update.</em></div>
+        </div></div>
+        <div id="action-partnerships" class="ppanel"><div class="pf-body">
+          <div class="pf-sublabel">Lead with what breaks in their program workflows</div>
+          <div class="pf-angle">If your team uses automated workflows to share co-sell opportunities or sync partner referrals through Partner Center, those processes break after April 1 without an MFA update. <em>Work with your Biz Tech team to confirm the fix is in before the deadline.</em></div>
+        </div></div>
+        <div id="action-sales" class="ppanel"><div class="pf-body">
+          <div class="pf-sublabel">Reassure quickly, point to the right owner</div>
+          <div class="pf-angle">This is a backend security change affecting API integrations. If you use marketplace workflows directly in your CRM without a custom integration, you are likely unaffected. <em>Check with your Biz Tech team if you are unsure.</em></div>
+        </div></div>
       </div>
     </div>
 
-    <!-- DEEP DIVE -->
-    <div class="section" id="section-deep-dive">
-      <div class="page-header">
-        <div class="page-eyebrow">Content type · Curriculum</div>
-        <h1 class="page-title">📖 Deep Dive</h1>
-        <p class="page-desc">The 101–201 curriculum section. Foundational and intermediate concepts written for a reader who is new to the topic. Evergreen, accurate, always closed with a next action.</p>
+    <!-- WHAT'S NEW -->
+    <div class="section" id="s-new">
+      <div class="pg-header">
+        <div class="pg-eye">Part 3 · Recency Feed</div>
+        <h1 class="pg-title">✨ What's New</h1>
+        <p class="pg-desc">A new capability exists. No urgency, but the reader can now do something they couldn't before. Lead with what friction this removes — not with the feature name.</p>
       </div>
+      <span class="stream-badge sb-recency">Recency Feed · Newsletter</span>
 
-      <h3>Rules</h3>
+      <h3>Required elements</h3>
       <div class="rule-list">
-        <div class="rule-item"><div class="rule-check">✓</div>Headline names the concept AND the benefit — not just the topic</div>
-        <div class="rule-item"><div class="rule-check">✓</div>Open with a scenario the reader will recognize</div>
-        <div class="rule-item"><div class="rule-check">✓</div>Explain the concept in plain language, then connect to what the reader should do</div>
-        <div class="rule-item"><div class="rule-check">✓</div>Close with a clear "what you should do" or "what to watch for"</div>
-        <div class="rule-item"><div class="rule-check">✓</div>Target length: 400–600 words</div>
-        <div class="rule-item"><div class="rule-check">✓</div>Tag with the correct maturity level: incubation, 101, 201, or 301</div>
+        <div class="rule-item"><div class="rule-num">1</div><div><strong style="color:var(--ink)">The before</strong> — what friction or limitation existed before this launched</div></div>
+        <div class="rule-item"><div class="rule-num">2</div><div><strong style="color:var(--ink)">The capability</strong> — what the reader can do now, in plain language</div></div>
+        <div class="rule-item"><div class="rule-num">3</div><div><strong style="color:var(--ink)">Who can use it</strong> — specific role or eligibility condition</div></div>
+        <div class="rule-item"><div class="rule-num">4</div><div><strong style="color:var(--ink)">Optional</strong> — how to access it</div></div>
       </div>
 
-      <h3>Headline formula</h3>
-      <div class="example-grid">
-        <div class="example-card good">
-          <div class="example-label">✓ Good — concept + outcome</div>
-          <div class="example-text">"What is MACC, and how do you use it to unlock a buyer's existing Azure budget?"<br><br>"AWS now requires ACE opportunities for Specialization renewal — here's what that means for 2026"</div>
+      <div class="callout amber">
+        <div class="callout-label">💡 Before/now test</div>
+        <div class="callout-text">If you cannot complete "Previously, [readers had to]...", the item may not be a What's New. It might be a Policy Update or Concept entry.</div>
+      </div>
+
+      <h3>Template</h3>
+      <div class="template">
+Previously, <span class="c-orange">[what friction existed / what readers had to do manually]</span>.
+
+<span class="c-blue">[Cloud Provider]</span> launched <span class="c-orange">[capability — plain language]</span>.
+Now, <span class="c-orange">[what the reader can do differently]</span>.
+
+<span class="c-orange">[Who can use this, and any eligibility conditions]</span>.
+<span class="c-green">// Optional:</span> <span class="c-orange">[How to access it.]</span>
+
+Source: <span class="c-orange">[Publication · Date · URL]</span>
+      </div>
+
+      <h3>Full example</h3>
+      <div class="full-eg">
+        <div class="fe-header">
+          <span class="fe-src">Source: AWS re:Invent 2025 · December 2025</span>
+          <div class="fe-meta"><span class="fe-type ft-new">What's New</span><span class="fe-cloud cloud-aws">AWS</span></div>
         </div>
-        <div class="example-card bad">
-          <div class="example-label">✕ Bad — just the topic</div>
-          <div class="example-text">"Introduction to Co-Selling with Hyperscalers"<br><br>"MACC Overview"<br><br>"AWS ACE Opportunities Explained"</div>
+        <div class="fe-body">
+          <div class="fe-headline">Send custom-priced deals in minutes — AWS Express Private Offers is now live</div>
+          <p class="fe-p">Previously, issuing a custom-priced deal on AWS Marketplace required a multi-step manual process: a seller built the offer in Seller Central, sent the buyer a separate portal link to review it, and any change to terms restarted the cycle. For sales teams running many deals at once, this was consistently one of the biggest delays between agreeing on a deal and getting a formal offer out.</p>
+          <p class="fe-p">AWS launched Express Private Offers at re:Invent 2025. Sellers can now predefine approved pricing structures — including discounts, custom contract terms, and payment schedules — that the marketplace automatically surfaces to matching buyers. A deal that used to take 3–5 days to issue can now be sent in under an hour.</p>
+          <p class="fe-p">Available to any seller with an active AWS Marketplace seller account. Find it in Seller Central under <strong>Private Offers → Express Offers</strong>.</p>
+          <div class="fe-source">Source: <a href="https://labra.io/aws-reinvent-2025-recap/" target="_blank">Labra re:Invent 2025 Recap</a> · December 10, 2025</div>
         </div>
       </div>
 
-      <h3>Flow template</h3>
-      <div class="template-block">
-<span class="c-green">// HEADLINE: [Concept] — and why it matters to [reader outcome]</span>
+      <h3>Persona framing</h3>
+      <div class="ptabs" id="tabs-new">
+        <button class="ptab active" onclick="P('new','sales',this)">Sales AEs</button>
+        <button class="ptab" onclick="P('new','partnerships',this)">Partnerships</button>
+        <button class="ptab" onclick="P('new','salesops',this)">Sales Ops</button>
+      </div>
+      <div class="pf-card">
+        <div id="new-sales" class="ppanel active"><div class="pf-body"><div class="pf-sublabel">Lead with the deal delay it removes</div><div class="pf-angle">If you have a buyer ready to commit but waiting on a formal custom offer, that delay is gone. AWS can now issue pre-approved deals automatically — <em>no more waiting days for seller ops to build and send the offer manually.</em></div></div></div>
+        <div id="new-partnerships" class="ppanel"><div class="pf-body"><div class="pf-sublabel">Lead with channel impact</div><div class="pf-angle">Express Private Offers works for channel-originated deals, not just direct ones. This reduces the manual effort of building a custom offer for every partner-sourced transaction.</div></div></div>
+        <div id="new-salesops" class="ppanel"><div class="pf-body"><div class="pf-sublabel">Lead with the workflow change</div><div class="pf-angle">Express Private Offers automates the offer issuance step. If your current approval workflow includes a manual gate before an offer is sent, <em>review whether that gate still applies</em> — pre-approved pricing structures may satisfy your compliance requirements without it.</div></div></div>
+      </div>
+    </div>
 
-<span class="c-green">// 1. Open with a scenario they'll recognize</span>
-<span class="c-orange">[Situation the reader has been in or will be in]</span>
+    <!-- POLICY UPDATE -->
+    <div class="section" id="s-update">
+      <div class="pg-header">
+        <div class="pg-eye">Part 3 · Recency Feed</div>
+        <h1 class="pg-title">🔄 Policy Update</h1>
+        <p class="pg-desc">A rule, fee, or requirement that changed. Always show both sides of the change. If no action is needed, say so explicitly — that is just as useful as telling someone what to do.</p>
+      </div>
+      <span class="stream-badge sb-recency">Recency Feed · Newsletter</span>
 
-<span class="c-green">// 2. Name and explain the concept plainly</span>
-<span class="c-orange">[What this is, in plain language. No jargon without explanation.]</span>
+      <h3>Required elements — all five</h3>
+      <div class="rule-list">
+        <div class="rule-item"><div class="rule-num">1</div><div><strong style="color:var(--ink)">Plain-language context</strong> — what this mechanism is and why the change matters in practice</div></div>
+        <div class="rule-item"><div class="rule-num">2</div><div><strong style="color:var(--ink)">What changed</strong> — from old value to new value, both sides</div></div>
+        <div class="rule-item"><div class="rule-num">3</div><div><strong style="color:var(--ink)">Effective date</strong></div></div>
+        <div class="rule-item"><div class="rule-num">4</div><div><strong style="color:var(--ink)">Operational impact per persona</strong></div></div>
+        <div class="rule-item"><div class="rule-num">5</div><div><strong style="color:var(--ink)">Action or explicit "no action needed"</strong></div></div>
+      </div>
 
-<span class="c-green">// 3. Show how it works in practice</span>
-<span class="c-orange">[Concrete example — ideally with a number, timeline, or real step]</span>
+      <div class="callout red">
+        <div class="callout-label">Fails review</div>
+        <div class="callout-text">"GCP updated its channel offer policy." — no context, no old/new values, no date, no impact. <strong>Always show both sides of the change.</strong></div>
+      </div>
 
-<span class="c-green">// 4. Tell them what to do with this</span>
-<span class="c-orange">[Clear next action or thing to watch for]</span>
+      <h3>Template</h3>
+      <div class="template">
+<span class="c-green">// Lead with context — what this mechanism is and why the change matters</span>
+<span class="c-orange">[Plain-language description of the mechanism and why this change matters]</span>.
+
+<span class="c-blue">[Cloud Provider]</span> changed <span class="c-orange">[policy/fee/requirement]</span>
+from <span class="c-yellow">[old value]</span> to <span class="c-yellow">[new value]</span>, effective <span class="c-yellow">[date]</span>.
+
+For <span class="c-blue">[persona]</span>: <span class="c-orange">[specific operational implication]</span>.
+<span class="c-orange">[Action required — or: no action needed, but update your [models / records / process].]</span>
+
+Source: <span class="c-orange">[Publication · Date · URL]</span>
+      </div>
+
+      <h3>Full example</h3>
+      <div class="full-eg">
+        <div class="fe-header">
+          <span class="fe-src">Source: Google Cloud Blog · May 2025</span>
+          <div class="fe-meta"><span class="fe-type ft-policy">Policy Update</span><span class="fe-cloud cloud-gcp">GCP</span></div>
+        </div>
+        <div class="fe-body">
+          <div class="fe-headline">GCP channel partner deals now count toward committed cloud spend — effective June 9, 2025</div>
+          <p class="fe-p">Large enterprise buyers often sign multi-year agreements with Google Cloud, committing to spend a set amount on cloud services. Previously, if a buyer purchased software through a channel partner on the Google Cloud Marketplace, that deal did not count toward their committed budget — which pushed many enterprise buyers toward direct purchases over channel deals.</p>
+          <p class="fe-p">Google Cloud changed this effective June 9, 2025. Qualifying software deals sold through authorized channel partners — known as Marketplace Channel Private Offers, or MCPO — now count 100% toward the buyer's committed Google Cloud spending budget, up to a cap of 25% of their total commitment.</p>
+          <p class="fe-p">For <strong>Finance and Deal Desk teams:</strong> update revenue recognition models for GCP channel deals dated after June 2025 to reflect 100% drawdown eligibility. No new program enrollment is required — the change applies automatically to qualifying MCPO transactions. For <strong>Partnerships teams:</strong> this removes a common objection when selling through the channel. Buyers no longer lose their committed budget credit by routing through a partner.</p>
+          <div class="fe-source">Source: <a href="https://cloud.google.com/blog/topics/partners/upgrades-to-google-cloud-marketplace-for-partners" target="_blank">Google Cloud Blog</a> · May 15, 2025</div>
+        </div>
+      </div>
+
+      <h3>Persona framing</h3>
+      <div class="ptabs" id="tabs-update">
+        <button class="ptab active" onclick="P('update','partnerships',this)">Partnerships</button>
+        <button class="ptab" onclick="P('update','finance',this)">Finance</button>
+        <button class="ptab" onclick="P('update','sales',this)">Sales AEs</button>
+        <button class="ptab" onclick="P('update','salesops',this)">Sales Ops</button>
+      </div>
+      <div class="pf-card">
+        <div id="update-partnerships" class="ppanel active"><div class="pf-body"><div class="pf-sublabel">Lead with the objection it removes</div><div class="pf-angle">Channel partners can now position GCP deals as commitment-eligible for enterprise buyers. Customers who previously pushed for direct transactions to protect their committed spend credit can now route through a partner without losing that benefit. <em>The 25% cap means this works best for buyers who still have headroom in their total commitment.</em></div></div></div>
+        <div id="update-finance" class="ppanel"><div class="pf-body"><div class="pf-sublabel">Lead with the number change</div><div class="pf-angle">For GCP channel deals (MCPO transactions) dated after June 9, 2025, update committed spend drawdown from 0% to 100% of offer price, capped at 25% of the customer's total GCP commitment. <em>Update any RevRec models, deal desk pricing frameworks, or financial projections that pre-date this change.</em></div></div></div>
+        <div id="update-sales" class="ppanel"><div class="pf-body"><div class="pf-sublabel">Lead with the buyer objection it resolves</div><div class="pf-angle">Enterprise buyers with committed GCP spend who have been hesitant to route through a channel partner now have one fewer reason to push back. <em>They keep their committed spend credit either way — bring this up when the direct vs. partner question comes up in a deal.</em></div></div></div>
+        <div id="update-salesops" class="ppanel"><div class="pf-body"><div class="pf-sublabel">Lead with the reporting implication</div><div class="pf-angle">If your CRM segments GCP deals by channel vs. direct, or tracks committed spend drawdown as a deal attribute, review those configurations. <em>Channel deals now carry drawdown eligibility — this changes how they should be categorized in financial reporting.</em></div></div></div>
+      </div>
+    </div>
+
+    <!-- CONCEPT -->
+    <div class="section" id="s-concept">
+      <div class="pg-header">
+        <div class="pg-eye">Part 3 · Universal Guide · 101 level</div>
+        <h1 class="pg-title">📖 Concept</h1>
+        <p class="pg-desc">Evergreen. Explains what a term, mechanism, or program is and why it matters to the reader. Written for someone encountering this for the first time. Always closes with a next action.</p>
+      </div>
+      <span class="stream-badge sb-guide">Universal Guide</span>
+
+      <h3>Required elements</h3>
+      <div class="rule-list">
+        <div class="rule-item"><div class="rule-num">1</div><div><strong style="color:var(--ink)">Headline</strong> — names the concept AND the benefit, not just the topic</div></div>
+        <div class="rule-item"><div class="rule-num">2</div><div><strong style="color:var(--ink)">Opening scenario</strong> — a situation the reader will recognize from their own experience</div></div>
+        <div class="rule-item"><div class="rule-num">3</div><div><strong style="color:var(--ink)">Plain-language explanation</strong> — every term defined on first use, no exceptions</div></div>
+        <div class="rule-item"><div class="rule-num">4</div><div><strong style="color:var(--ink)">Concrete example</strong> — a number, timeline, or real step the reader can picture</div></div>
+        <div class="rule-item"><div class="rule-num">5</div><div><strong style="color:var(--ink)">Next action</strong> — something specific the reader can do this week</div></div>
       </div>
 
       <div class="callout">
         <div class="callout-label">Enforcement rule</div>
-        <div class="callout-text"><strong>If the reader cannot act differently after reading the last paragraph, the Deep Dive fails.</strong> This applies even if the writing is clear, well-structured, and accurate. A piece that ends without an action or directional shift is an explanation, not a Deep Dive.</div>
+        <div class="callout-text"><strong>If the reader cannot act differently after the last paragraph, the entry fails.</strong> A piece that ends without an action or directional shift is a definition, not a Concept entry.</div>
       </div>
 
-      <div class="real-example">
-        <div class="re-header"><span class="re-label">Example 1 · 201 level</span><span class="re-cloud cloud-aws">AWS</span></div>
-        <div class="re-body">
-          <p class="re-text" style="font-weight:500;color:var(--ink)">AWS Specialization renewal now requires active ACE opportunities — here is what that means for your 2026 partner program</p>
-          <p class="re-text">If your team earned an AWS Specialization and assumed renewal was mostly a compliance exercise, 2026 changes that. AWS updated its renewal model to require partners to show launched ACE (AWS Customer Engagements) opportunities tied to their Specialization solutions over a rolling 12-month period.</p>
-          <p class="re-text">ACE is AWS's co-sell pipeline system — it's where partners log joint opportunities with AWS field sellers. Previously, Specialization renewal was primarily about technical certification and documentation. The 2026 update makes actual co-sell execution a requirement, not just evidence of readiness.</p>
-          <p class="re-text">Partners who cannot show active ACE opportunities risk losing their Specialization status — and with it, visibility in the AWS Partner Solutions Finder and access to co-sell benefits on marketplace.</p>
-          <p class="re-text"><strong>Next action:</strong> If your team has been logging ACE opportunities inconsistently, start now. Every qualified opportunity should be attached to your Specialization solution in ACE Pipeline Manager. This is now a renewal prerequisite, not a best practice.</p>
-          <div class="re-source">Source: <a href="https://aws.amazon.com/blogs/apn/aws-specialization-program-2025-enhancements-and-looking-ahead/" target="_blank">AWS Partner Network Blog</a> · January 2026</div>
+      <h3>Headline formula</h3>
+      <div class="eg-grid">
+        <div class="eg-card bad"><div class="eg-label">❌ Just the topic</div>"MACC Overview"<br>"ACE Opportunities Explained"<br>"Metered Billing on Marketplace"</div>
+        <div class="eg-card good"><div class="eg-label">✅ Concept + benefit</div>"What is MACC — and how do you use a buyer's existing Azure budget to close deals faster?"<br>"What is an ACE opportunity, and why AWS now requires them to stay in the co-sell program"</div>
+      </div>
+
+      <h3>Full example</h3>
+      <div class="full-eg">
+        <div class="fe-header">
+          <span class="fe-src">Universal Guide · 101 level</span>
+          <div class="fe-meta"><span class="fe-type ft-concept">Concept</span><span class="fe-cloud cloud-azure">Azure</span></div>
+        </div>
+        <div class="fe-body">
+          <div class="fe-headline">What is MACC — and how do you use a buyer's existing Azure budget to close deals faster?</div>
+          <p class="fe-p">Picture this: you are in a late-stage enterprise deal. The budget conversation is going well, but procurement is slow. Then someone on the buying team mentions they have a large Microsoft Azure commitment they need to draw down before year-end. If your product is not set up correctly, that existing budget cannot be used to purchase your solution — and you are stuck waiting on a standard, slow procurement process.</p>
+          <p class="fe-p">MACC stands for Microsoft Azure Consumption Commitment. When large enterprise customers sign a multi-year agreement with Microsoft, they commit to spend a set amount on Azure cloud services. This creates a pre-approved budget pool that their procurement team is actively looking to use up. When your product achieves Azure IP Co-sell Eligible status on the Microsoft Marketplace, purchases of your product can be drawn from that committed budget — removing the need for a new budget approval and significantly shortening the buying process.</p>
+          <p class="fe-p">To become MACC eligible, your offer needs two things: it must be a transactable listing on the Microsoft Marketplace (meaning buyers can purchase it directly rather than just requesting a quote), and you need to reach Azure IP Co-sell Eligible status in Microsoft Partner Center. The key milestone is generating $100,000 in Azure Consumed Revenue (ACR) — the combined value of Azure services your customers use alongside your product — or $100,000 in Marketplace Billed Sales.</p>
+          <div class="fe-callout"><strong>📌 Note:</strong> MACC eligibility only applies to transactable offers. If your listing is free, in preview, or available by request only, buyers cannot draw from their committed budget to purchase it.</div>
+          <p class="fe-p"><strong>Next action:</strong> Log into Microsoft Partner Center and check your co-sell status under the Marketplace tab. If you are at Co-sell Ready but not yet IP Co-sell Eligible, the $100K ACR threshold is your next milestone. Every transactable marketplace deal moves you closer.</p>
+          <div class="fe-source">Source: <a href="https://learn.microsoft.com/en-us/partner-center/referrals/co-sell-requirements" target="_blank">Microsoft Learn</a> · March 2026</div>
         </div>
       </div>
 
-      <div class="real-example">
-        <div class="re-header"><span class="re-label">Example 2 · 101 level</span><span class="re-cloud cloud-azure">Azure</span></div>
-        <div class="re-body">
-          <p class="re-text" style="font-weight:500;color:var(--ink)">What is MACC, and how do you use a buyer's existing Azure commitment to close deals faster?</p>
-          <p class="re-text">You're in a late-stage deal with an enterprise buyer. The budget is there, but procurement is slow. Someone on the buying team mentions they have committed Azure spend they need to draw down. If you're not set up for MACC eligibility, that committed budget cannot go toward your deal.</p>
-          <p class="re-text">MACC stands for Microsoft Azure Consumption Commitment. Large enterprise customers sign multi-year agreements with Microsoft to spend a set amount on Azure services. When your solution achieves Azure IP Co-sell Eligible status on the Microsoft Marketplace, purchases of your solution count toward that pre-committed budget — which dramatically shortens procurement timelines because the buyer isn't requesting new budget.</p>
-          <p class="re-text"><strong>Next action:</strong> Check your current co-sell status in Microsoft Partner Center. If you're at Co-sell Ready but not yet IP Co-sell Eligible, the $100K ACR threshold is your primary target. Every transactable marketplace deal gets you closer.</p>
-          <div class="re-source">Source: <a href="https://learn.microsoft.com/en-us/partner-center/referrals/co-sell-requirements" target="_blank">Microsoft Learn</a> · March 2026</div>
-        </div>
+      <h3>Persona framing</h3>
+      <div class="ptabs" id="tabs-concept">
+        <button class="ptab active" onclick="P('concept','sales',this)">Sales AEs</button>
+        <button class="ptab" onclick="P('concept','partnerships',this)">Partnerships</button>
+        <button class="ptab" onclick="P('concept','finance',this)">Finance</button>
       </div>
-
-      <h3>Persona angles for Deep Dive</h3>
-      <p style="font-size:13px;color:var(--ink-3);margin-bottom:1rem">Tailor the opening scenario and closing next action to the persona's day-to-day context.</p>
-      <div class="rule-list">
-        <div class="rule-item"><div class="rule-check">🤝</div><div><strong style="color:var(--ink)">Partnerships:</strong> Open with a partner activation or co-sell pipeline scenario. Close with a partner program or ACE-related next action.</div></div>
-        <div class="rule-item"><div class="rule-check">💼</div><div><strong style="color:var(--ink)">Sales AEs:</strong> Open with a deal stuck in procurement or a buyer with committed cloud spend. Close with a step they can take in their current deal cycle.</div></div>
-        <div class="rule-item"><div class="rule-check">📊</div><div><strong style="color:var(--ink)">Finance:</strong> Open with a reconciliation or revenue recognition scenario. Close with a specific number, timeline, or process step.</div></div>
-        <div class="rule-item"><div class="rule-check">⚙️</div><div><strong style="color:var(--ink)">Sales Ops:</strong> Open with a workflow or CRM process that breaks down. Close with a process or system action.</div></div>
-        <div class="rule-item"><div class="rule-check">🔧</div><div><strong style="color:var(--ink)">Biz Tech:</strong> Open with an integration or data flow scenario. Close with a configuration or system review action.</div></div>
+      <div class="pf-card">
+        <div id="concept-sales" class="ppanel active"><div class="pf-body">
+          <div class="pf-sublabel">Open with the deal scenario · Close with a deal action</div>
+          <div class="pf-angle">Opening: You are in a late-stage deal and the buyer mentions committed Azure spend. Does your product qualify to draw from it?<br><br>Close: <em>Find out your MACC eligibility status today — it directly affects how you position the procurement timeline on any enterprise Azure deal.</em></div>
+        </div></div>
+        <div id="concept-partnerships" class="ppanel"><div class="pf-body">
+          <div class="pf-sublabel">Open with partner enablement · Close with a program action</div>
+          <div class="pf-angle">Opening: Your enterprise customers have committed Azure budgets. Can your partners use your product as a way to help them draw from those budgets?<br><br>Close: <em>Share your IP Co-sell Eligible status with your partner team so they can lead with MACC as a selling point in enterprise conversations.</em></div>
+        </div></div>
+        <div id="concept-finance" class="ppanel"><div class="pf-body">
+          <div class="pf-sublabel">Open with the procurement difference · Close with a RevRec note</div>
+          <div class="pf-angle">Opening: MACC-eligible deals draw from a pre-approved committed budget, which changes the procurement timeline and how you recognize the revenue.<br><br>Close: <em>Confirm with your Partner Center admin that your offer is configured as transactable — MACC drawdown only applies to transactable offers, not free or preview listings.</em></div>
+        </div></div>
       </div>
     </div>
 
-    <!-- MARKET PULSE -->
-    <div class="section" id="section-market-pulse">
-      <div class="page-header">
-        <div class="page-eyebrow">Content type · Data</div>
-        <h1 class="page-title">📊 Market Pulse</h1>
-        <p class="page-desc">One meaningful data point from the broader cloud market, connected back to the reader's work. The shortest section — but it still needs to earn its place.</p>
+    <!-- REFERENCE -->
+    <div class="section" id="s-ref">
+      <div class="pg-header">
+        <div class="pg-eye">Part 3 · Universal Guide · Reference</div>
+        <h1 class="pg-title">📋 Reference</h1>
+        <p class="pg-desc">Evergreen. States the current rules, fees, or requirements as fact. For a reader who came here to confirm a specific number or condition — not to be educated, but to verify.</p>
+      </div>
+      <span class="stream-badge sb-guide">Universal Guide</span>
+
+      <div class="callout amber">
+        <div class="callout-label">Voice shift</div>
+        <div class="callout-text">Reference entries do not need "what this means for you" editorial framing. <strong>Write in present tense. State what is true. Exact numbers only — never approximate. If you do not have an exact figure from an official source, use a [VERIFY] marker and flag for human review.</strong></div>
+      </div>
+
+      <h3>Required elements</h3>
+      <div class="rule-list">
+        <div class="rule-item"><div class="rule-num">1</div><div><strong style="color:var(--ink)">Descriptive heading</strong> — not benefit-driven</div></div>
+        <div class="rule-item"><div class="rule-num">2</div><div><strong style="color:var(--ink)">Current state</strong> — exact figures, conditions, effective dates</div></div>
+        <div class="rule-item"><div class="rule-num">3</div><div><strong style="color:var(--ink)">Operational implication</strong> — one factual sentence about what this requires</div></div>
+        <div class="rule-item"><div class="rule-num">4</div><div><strong style="color:var(--ink)">Recent changes</strong> (if any) — from what, to what, when. Keep the history.</div></div>
+        <div class="rule-item"><div class="rule-num">5</div><div><strong style="color:var(--ink)">Source + date last verified</strong></div></div>
+      </div>
+
+      <h3>Full example</h3>
+      <div class="full-eg">
+        <div class="fe-header">
+          <span class="fe-src">Universal Guide · Policy Reference</span>
+          <div class="fe-meta"><span class="fe-type ft-ref">Reference</span><span class="fe-cloud cloud-gcp">GCP</span></div>
+        </div>
+        <div class="fe-body">
+          <div class="fe-headline" style="font-size:15px">GCP Marketplace Channel Private Offers — committed spend drawdown rules</div>
+          <p class="fe-p">A Marketplace Channel Private Offer (MCPO) is a specific deal type in Google Cloud Marketplace where an authorized channel partner issues a private offer on behalf of an ISV to an end buyer. Qualifying software purchases made through MCPO count 100% toward the buyer's committed Google Cloud spend, capped at 25% of the buyer's total Google Cloud commitment.</p>
+          <p class="fe-p">Finance and Deal Desk teams modeling GCP channel deals should apply 100% drawdown eligibility, subject to the 25% cap. No special ISV enrollment is required — the policy applies automatically to qualifying MCPO transactions.</p>
+          <p class="fe-p"><strong>Recent change:</strong> Drawdown eligibility changed from ineligible (0%) to 100% of offer price, capped at 25% of total commitment, effective June 9, 2025. Previously, purchases through channel partners did not qualify for committed spend drawdown under any condition.</p>
+          <div class="fe-source">Source: <a href="https://cloud.google.com/blog/topics/partners/upgrades-to-google-cloud-marketplace-for-partners" target="_blank">Google Cloud Blog</a> · May 15, 2025 · Last verified: May 2025</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PLAYBOOK -->
+    <div class="section" id="s-playbook">
+      <div class="pg-header">
+        <div class="pg-eye">Part 3 · Universal Guide · 201 level</div>
+        <h1 class="pg-title">🗺 Playbook</h1>
+        <p class="pg-desc">Step-by-step operational guidance for one specific workflow, written for one specific persona. The reader understands what something is — they need to know how to do it correctly.</p>
+      </div>
+      <span class="stream-badge sb-guide">Universal Guide</span>
+
+      <div class="callout">
+        <div class="callout-label">One persona rule</div>
+        <div class="callout-text"><strong>One Playbook per persona per workflow.</strong> A Sales AE and a Partnerships Manager performing the same task have different tools, access levels, and success criteria. Write them separately.</div>
+      </div>
+
+      <h3>Required elements</h3>
+      <div class="rule-list">
+        <div class="rule-item"><div class="rule-num">1</div><div><strong style="color:var(--ink)">Headline starting with "How to"</strong> — a task, not a topic</div></div>
+        <div class="rule-item"><div class="rule-num">2</div><div><strong style="color:var(--ink)">When to use this</strong> — the specific situation, so readers know if this is the right Playbook</div></div>
+        <div class="rule-item"><div class="rule-num">3</div><div><strong style="color:var(--ink)">Prerequisites</strong> — what needs to be in place before starting</div></div>
+        <div class="rule-item"><div class="rule-num">4</div><div><strong style="color:var(--ink)">Numbered steps</strong> — one action per step, specific enough to follow without guessing</div></div>
+        <div class="rule-item"><div class="rule-num">5</div><div><strong style="color:var(--ink)">Common mistakes</strong> — where things typically go wrong and how to avoid them</div></div>
+        <div class="rule-item"><div class="rule-num">6</div><div><strong style="color:var(--ink)">What good looks like</strong> — the specific confirmation that it was done correctly</div></div>
       </div>
 
       <div class="callout green">
-        <div class="callout-label">The "so what" rule</div>
-        <div class="callout-text"><strong>Every Market Pulse must close with a sentence that connects the stat to the reader's work.</strong> A number without a "so what" is just trivia.</div>
+        <div class="callout-label">💡 On common mistakes</div>
+        <div class="callout-text">This is the most underwritten section in most Playbooks. Think about what a support ticket for this workflow looks like — the mistake someone made is usually more instructive than a correctly-followed step. Do not skip it.</div>
       </div>
 
-      <h3>Rules</h3>
-      <div class="rule-list">
-        <div class="rule-item"><div class="rule-check">✓</div>One stat or finding as the headline or opening line — use the exact number</div>
-        <div class="rule-item"><div class="rule-check">✓</div>2–3 sentences of context: what's driving it, where the data comes from</div>
-        <div class="rule-item"><div class="rule-check">✓</div>One sentence connecting it directly to the reader's work</div>
-        <div class="rule-item"><div class="rule-check">✓</div>Must be sourced</div>
-      </div>
-
-      <h3>Template</h3>
-      <div class="template-block">
-<span class="c-green">// Opening: the stat, exact number</span>
-<span class="c-blue">[Specific stat or finding]</span>.
-
-<span class="c-green">// Context: what's driving this, where it comes from</span>
-<span class="c-orange">[What's behind the number. Source.]</span>
-
-<span class="c-green">// So what: connect to the reader's work</span>
-For <span class="c-blue">[reader / role]</span>, this means <span class="c-orange">[direct connection to their work]</span>.
-
-Source: <span class="c-orange">[Publication · Date · URL]</span>
-      </div>
-
-      <h3>Real examples</h3>
-
-      <div class="real-example">
-        <div class="re-header"><span class="re-label">Example 1</span><span class="re-cloud cloud-aws">AWS</span></div>
-        <div class="re-body">
-          <p class="re-text">AWS partners now generate $7.13 in services revenue for every $1 of AWS technology spend they influence, up from previous years according to Omdia's 2025 Partner Ecosystem Multiplier study. The increase reflects growing enterprise demand for managed services, AI, and cybersecurity delivered through the partner channel. For Partnerships teams building an internal case for co-sell investment, this is the number that makes the business case.</p>
-          <div class="re-source">Source: <a href="https://aws.amazon.com/blogs/apn/powering-partner-success-2026-innovations/" target="_blank">AWS Partner Network Blog</a> · March 25, 2026</div>
+      <h3>Full example</h3>
+      <div class="full-eg">
+        <div class="fe-header">
+          <span class="fe-src">Universal Guide · 201 · Partnerships &amp; Alliances</span>
+          <div class="fe-meta"><span class="fe-type ft-playbook">Playbook</span><span class="fe-cloud cloud-aws">AWS</span></div>
         </div>
-      </div>
-
-      <div class="real-example">
-        <div class="re-header"><span class="re-label">Example 2</span><span class="re-cloud cloud-azure">Azure</span></div>
-        <div class="re-body">
-          <p class="re-text">Azure cloud committed spend reached $157 billion earlier this year, growing 33% year over year, according to Partner Insight data. That growth means more enterprise buyers have pre-committed Azure budgets sitting in their accounts waiting to be drawn down. For Sales teams with MACC-eligible solutions, this is the market condition that makes marketplace the fastest path to enterprise procurement.</p>
-          <div class="re-source">Source: <a href="https://invisory.co/resources/blog/fy2026-is-here-8-ways-to-step-up-your-azure-marketplace-co-sell-strategy/" target="_blank">Invisory</a> · July 2025</div>
-        </div>
-      </div>
-
-      <h3>Persona tailoring for Market Pulse</h3>
-      <p style="font-size:13px;color:var(--ink-3);margin-bottom:1rem">The stat and context stay the same. Only the closing "so what" sentence changes per persona.</p>
-      <div class="rule-list">
-        <div class="rule-item"><div class="rule-check">🤝</div><div><strong style="color:var(--ink)">Partnerships:</strong> Connect to pipeline or co-sell program investment</div></div>
-        <div class="rule-item"><div class="rule-check">💼</div><div><strong style="color:var(--ink)">Sales AEs:</strong> Connect to deal-level budget unlocking or buyer urgency</div></div>
-        <div class="rule-item"><div class="rule-check">📊</div><div><strong style="color:var(--ink)">Finance:</strong> Connect to revenue modeling, committed spend reconciliation, or deal desk process</div></div>
-        <div class="rule-item"><div class="rule-check">⚙️</div><div><strong style="color:var(--ink)">Sales Ops:</strong> Connect to process scale, attribution, or reporting accuracy</div></div>
-        <div class="rule-item"><div class="rule-check">🔧</div><div><strong style="color:var(--ink)">Biz Tech:</strong> Connect to platform readiness or data infrastructure</div></div>
-      </div>
-    </div>
-
-    <!-- LATEST NEWS -->
-    <div class="section" id="section-news">
-      <div class="page-header">
-        <div class="page-eyebrow">Content type · Forward-looking</div>
-        <h1 class="page-title">🗞 Latest News</h1>
-        <p class="page-desc">Notable developments from hyperscalers or the partner ecosystem that may shift how readers think about their marketplace strategy. Less prescriptive than What Changed — more interpretive.</p>
-      </div>
-
-      <h3>Rules</h3>
-      <div class="rule-list">
-        <div class="rule-item"><div class="rule-check">✓</div>News-style lead: who, what, when in the first sentence</div>
-        <div class="rule-item"><div class="rule-check">✓</div>Second paragraph: interpret what this means for the reader — don't just restate the announcement</div>
-        <div class="rule-item"><div class="rule-check">✓</div>Flag as time-sensitive (act now) or monitor (watch over the coming months)</div>
-        <div class="rule-item"><div class="rule-x">✕</div>Don't just summarize the press release — add a "so what" interpretation</div>
-      </div>
-
-      <h3>Template</h3>
-      <div class="template-block">
-<span class="c-green">// Lead: who, what, when</span>
-<span class="c-blue">[Who]</span> <span class="c-yellow">[did / announced / launched]</span> <span class="c-blue">[what]</span> on <span class="c-blue">[when]</span>.
-
-<span class="c-green">// Interpretation: what does this mean for the reader?</span>
-<span class="c-orange">[What this means — not just a restatement of the announcement.]</span>
-
-Flag: <span class="c-orange">[Time-sensitive / Monitor]</span>
-
-Source: <span class="c-orange">[Publication · Date · URL]</span>
-      </div>
-
-      <h3>Real examples</h3>
-
-      <div class="real-example">
-        <div class="re-header"><span class="re-label">Example 1</span><span class="re-cloud cloud-azure">Azure</span></div>
-        <div class="re-body">
-          <p class="re-text">On September 25, 2025, Microsoft merged Azure Marketplace and AppSource into a single platform called the Microsoft Marketplace, bringing over 6 million monthly visitors to a unified catalogue with a new dedicated AI Apps and Agents category.</p>
-          <p class="re-text">For ISVs with listings on either platform, co-sell requirements and Partner Center workflows remain unchanged. The practical change is discoverability — your solution now appears in front of a larger, unified buyer audience. Review your listing copy and categorization to make sure it accurately represents what you offer to buyers coming from both sides of the former split.</p>
-          <div class="re-flag">Flag: Monitor — update listing metadata to align with the new unified category structure.</div>
-          <div class="re-source">Source: <a href="https://techcommunity.microsoft.com/blog/marketplace-blog/your-next-big-move-thriving-in-the-reimagined-microsoft-marketplace/4470199" target="_blank">Microsoft Community Hub</a> · November 17, 2025</div>
-        </div>
-      </div>
-
-      <div class="real-example">
-        <div class="re-header"><span class="re-label">Example 2</span><span class="re-cloud cloud-gcp">GCP</span></div>
-        <div class="re-body">
-          <p class="re-text">Google Cloud announced it is replacing its two-tier partner structure with a new three-tier Google Cloud Partner Network — Select, Premier, and Diamond — rolling out in Q1 2026 with a six-month transition window. The new model shifts from measuring program participation to rewarding measurable customer outcomes, including co-sell success, service delivery quality, and shared ISV innovation.</p>
-          <p class="re-text">For partners currently at the Premier level, understand whether your current activity maps to the new outcome-based criteria before the transition window closes. Google has flagged that co-sell performance, not just program compliance, will determine tier placement going forward.</p>
-          <div class="re-flag">Flag: Time-sensitive — review transition criteria before Q3 2026.</div>
-          <div class="re-source">Source: <a href="https://www.itpro.com/cloud/cloud-computing/google-cloud-teases-revamped-partner-program-ahead-of-2026" target="_blank">ChannelPro</a> · December 23, 2025</div>
-        </div>
-      </div>
-
-      <h3>Persona tailoring for Latest News</h3>
-      <p style="font-size:13px;color:var(--ink-3);margin-bottom:1rem">Use the interpretation paragraph to address each persona's specific concern. The same news, different angle.</p>
-      <div class="rule-list">
-        <div class="rule-item"><div class="rule-check">🤝</div><div><strong style="color:var(--ink)">Partnerships:</strong> Program changes, co-sell motion implications, or channel structure shifts</div></div>
-        <div class="rule-item"><div class="rule-check">💼</div><div><strong style="color:var(--ink)">Sales AEs:</strong> How the news affects deal cycles, buyer procurement, or listing discoverability</div></div>
-        <div class="rule-item"><div class="rule-check">📊</div><div><strong style="color:var(--ink)">Finance:</strong> Billing, fee, or revenue recognition implications of any platform or program change</div></div>
-        <div class="rule-item"><div class="rule-check">⚙️</div><div><strong style="color:var(--ink)">Sales Ops:</strong> Workflow, CRM, or process changes that may be required as a result</div></div>
-        <div class="rule-item"><div class="rule-check">🔧</div><div><strong style="color:var(--ink)">Biz Tech:</strong> Integration, API, or system-level implications</div></div>
-      </div>
-    </div>
-
-    <!-- PERSONAS -->
-    <div class="section" id="section-personas">
-      <div class="page-header">
-        <div class="page-eyebrow">Persona writing angles</div>
-        <h1 class="page-title">Write for your reader,<br><em>not a generic audience</em></h1>
-        <p class="page-desc">The same update can — and should — be written differently for each persona. Select a persona to see their priorities, what to avoid, and a writing example.</p>
-      </div>
-
-      <div class="callout">
-        <div class="callout-label">Persona rewrite rule</div>
-        <div class="callout-text"><strong>All persona versions of the same content must reuse the same base insight. Only the framing changes.</strong> No new facts, statistics, or claims may be introduced in a persona rewrite. If a reviewer sees a fact in the Sales version that isn't in the Partnerships version, that's a failure — not a feature.</div>
-      </div>
-
-      <div class="persona-tabs">
-        <button class="ptab active" onclick="showPersona('partnerships', this)">Partnerships &amp; Alliances</button>
-        <button class="ptab" onclick="showPersona('sales', this)">Sales (AEs)</button>
-        <button class="ptab" onclick="showPersona('finance', this)">Finance &amp; Deal Desk</button>
-        <button class="ptab" onclick="showPersona('salesops', this)">Sales Operations</button>
-        <button class="ptab" onclick="showPersona('biztech', this)">Biz Tech &amp; Admins</button>
-      </div>
-
-      <div class="persona-panel active" id="persona-partnerships">
-        <div class="persona-card">
-          <div class="pc-header"><div class="pc-icon" style="background:#EEF2FF">🤝</div><div><div class="pc-name">Partnerships &amp; Alliances</div><div class="pc-focus">Co-sell velocity · Partner attach rate · Indirect revenue</div></div></div>
-          <div class="pc-body">
-            <div class="pc-section-label">What they care about</div>
-            <p style="margin:0 0 10px;font-size:13.5px">Making co-sell motions work without manual chaos. They care about partner attach rate, indirect revenue, and opportunity sharing. If something makes activating a new partner faster, they want to know.</p>
-            <div class="pc-section-label">Frame content around</div>
-            <div><span class="do-pill">co-sell motion</span><span class="do-pill">partner attach</span><span class="do-pill">opportunity sharing</span><span class="do-pill">activation timelines</span><span class="do-pill">pipeline impact</span></div>
-            <div class="pc-section-label" style="margin-top:12px">Avoid</div>
-            <div><span class="avoid-pill">Finance-heavy language</span><span class="avoid-pill">CRM admin detail</span><span class="avoid-pill">quota-focused framing</span></div>
-          </div>
-          <div class="example-strip">
-            <div class="example-strip-label">Example · AWS Express Private Offers</div>
-            <div class="example-strip-topic">Topic: AWS launched AI-generated custom pricing for marketplace deals</div>
-            <div class="example-strip-text">AWS Express Private Offers means your sellers can now issue tailored pricing to a partner or buyer in minutes. <em>Fewer delays between agreement and offer means your partners can move faster on deals</em> — and partners who move fast close more.</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="persona-panel" id="persona-sales">
-        <div class="persona-card">
-          <div class="pc-header"><div class="pc-icon" style="background:#FFFBEB">💼</div><div><div class="pc-name">Sales (Account Executives)</div><div class="pc-focus">Close speed · Committed cloud spend · Zero added friction</div></div></div>
-          <div class="pc-body">
-            <div class="pc-section-label">What they care about</div>
-            <p style="margin:0 0 10px;font-size:13.5px">Closing deals without learning new tools. They want to use buyer's committed cloud spend to unlock budget. If something makes a deal move faster or unblocks an approval, they need it in one sentence.</p>
-            <div class="pc-section-label">Frame content around</div>
-            <div><span class="do-pill">deal velocity</span><span class="do-pill">committed spend</span><span class="do-pill">unblocking approvals</span><span class="do-pill">CRM-native actions</span></div>
-            <div class="pc-section-label" style="margin-top:12px">Avoid</div>
-            <div><span class="avoid-pill">Policy-heavy language</span><span class="avoid-pill">Partnership strategy framing</span><span class="avoid-pill">Anything that sounds like overhead</span></div>
-          </div>
-          <div class="example-strip">
-            <div class="example-strip-label">Example · AWS Express Private Offers</div>
-            <div class="example-strip-topic">Topic: AWS launched AI-generated custom pricing for marketplace deals</div>
-            <div class="example-strip-text">AWS can now generate and issue custom-priced offers in minutes. <em>If you have buyers who are ready but waiting on a formal offer, this closes that gap</em> — no more multi-day back-and-forth just to get pricing in front of someone.</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="persona-panel" id="persona-finance">
-        <div class="persona-card">
-          <div class="pc-header"><div class="pc-icon" style="background:#ECFDF5">📊</div><div><div class="pc-name">Finance &amp; Deal Desk</div><div class="pc-focus">Revenue recognition · Quote-to-cash · Reconciliation</div></div></div>
-          <div class="pc-body">
-            <div class="pc-section-label">What they care about</div>
-            <p style="margin:0 0 10px;font-size:13.5px">Knowing exactly when and how money moves. They need clean quote-to-cash, accurate invoicing, and audit-ready reconciliation. Vague language loses them immediately — always use exact numbers and timelines.</p>
-            <div class="pc-section-label">Frame content around</div>
-            <div><span class="do-pill">exact fees &amp; rates</span><span class="do-pill">disbursement timelines</span><span class="do-pill">RevRec implications</span><span class="do-pill">ERP/CRM workflow</span></div>
-            <div class="pc-section-label" style="margin-top:12px">Avoid</div>
-            <div><span class="avoid-pill">Co-sell strategy language</span><span class="avoid-pill">Vague "streamlining" claims</span><span class="avoid-pill">Anything without a number</span></div>
-          </div>
-          <div class="example-strip">
-            <div class="example-strip-label">Example · GCP MCPO commit drawdown update</div>
-            <div class="example-strip-topic">Topic: GCP channel deals now count 100% toward committed spend, capped at 25%</div>
-            <div class="example-strip-text">GCP channel private offers now carry <em>100% commit drawdown on the final offer price, capped at 25% of the customer's total commitment</em>, effective June 9, 2025. If you're modeling drawdown for GCP channel transactions, update your assumptions from partial to full drawdown eligibility.</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="persona-panel" id="persona-salesops">
-        <div class="persona-card">
-          <div class="pc-header"><div class="pc-icon" style="background:#F5F3FF">⚙️</div><div><div class="pc-name">Sales Operations</div><div class="pc-focus">Process consistency · CRM hygiene · Approval workflows</div></div></div>
-          <div class="pc-body">
-            <div class="pc-section-label">What they care about</div>
-            <p style="margin:0 0 10px;font-size:13.5px">Making sure systems align and processes don't sprawl. Any marketplace change that touches approvals, routing, or CRM configuration is their concern. Frame everything as a process or system implication.</p>
-            <div class="pc-section-label">Frame content around</div>
-            <div><span class="do-pill">process implication</span><span class="do-pill">CRM configuration</span><span class="do-pill">approval flow impact</span><span class="do-pill">downstream data</span></div>
-            <div class="pc-section-label" style="margin-top:12px">Avoid</div>
-            <div><span class="avoid-pill">Sales quota language</span><span class="avoid-pill">Strategic framing</span><span class="avoid-pill">Anything without a process implication</span></div>
-          </div>
-          <div class="example-strip">
-            <div class="example-strip-label">Example · AWS Express Private Offers</div>
-            <div class="example-strip-topic">Topic: AWS launched AI-generated custom pricing for marketplace deals</div>
-            <div class="example-strip-text">AWS Express Private Offers automates pricing generation and issuance. <em>If your CRM has approval stages or rules built around the manual private offer creation workflow, review those for compatibility</em> with the new automated flow before it causes routing issues.</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="persona-panel" id="persona-biztech">
-        <div class="persona-card">
-          <div class="pc-header"><div class="pc-icon" style="background:#FEF2F2">🔧</div><div><div class="pc-name">Biz Tech &amp; CRM Admins</div><div class="pc-focus">Integration stability · System architecture · No technical debt</div></div></div>
-          <div class="pc-body">
-            <div class="pc-section-label">What they care about</div>
-            <p style="margin:0 0 10px;font-size:13.5px">Not inheriting someone else's mess. They care about whether a marketplace change requires a configuration update on their end, breaks an integration, or introduces new fields and flows that clutter the existing setup.</p>
-            <div class="pc-section-label">Frame content around</div>
-            <div><span class="do-pill">system-level change</span><span class="do-pill">integration implications</span><span class="do-pill">config action required</span><span class="do-pill">field logic review</span></div>
-            <div class="pc-section-label" style="margin-top:12px">Avoid</div>
-            <div><span class="avoid-pill">Sales strategy language</span><span class="avoid-pill">Revenue framing</span><span class="avoid-pill">Anything without a system implication</span></div>
-          </div>
-          <div class="example-strip">
-            <div class="example-strip-label">Example · GCP BigQuery disbursement reports</div>
-            <div class="example-strip-topic">Topic: GCP ISV disbursement reports now available directly in BigQuery</div>
-            <div class="example-strip-text">GCP now surfaces ISV disbursement and customer incremental insights reports directly in BigQuery via the Producer Portal. <em>If your team is already pulling GCP marketplace data for reporting or visualization, this removes the need for manual exports</em> and gives you a direct connector for existing data workflows.</div>
-          </div>
+        <div class="fe-body">
+          <div class="fe-headline" style="font-size:15px">How to submit an ACE opportunity — Partnerships &amp; Alliances</div>
+          <p class="fe-p">ACE (AWS Customer Engagements) is the program AWS uses to co-sell with its partners. When you submit an ACE opportunity, you are registering an active customer deal with AWS so their field sales team can get involved — which unlocks co-sell support, increases your deal's visibility inside AWS, and counts toward your ISV Accelerate program metrics (the program that governs your AWS partnership tier and benefits).</p>
+          <p class="fe-p"><strong>When to use this:</strong> You have an active deal with an AWS customer and want to bring AWS into the co-sell motion to improve your chances of closing.</p>
+          <p class="fe-p"><strong>Before you start, make sure you have:</strong></p>
+          <ul class="fe-ul">
+            <li>AWS ISV Accelerate enrollment, or AWS Select tier or above with an active Marketplace listing</li>
+            <li>The customer's AWS Account ID — a 12-digit number they can find in their AWS console under <strong>Account Settings</strong></li>
+            <li>A deal summary: estimated close date, total contract value, and which AWS services the customer will use alongside your product</li>
+          </ul>
+          <p class="fe-p"><strong>Steps:</strong></p>
+          <ol class="fe-ol">
+            <li>Log into AWS Partner Central and go to <strong>Co-Sell → Opportunities</strong></li>
+            <li>Click <strong>Create Opportunity</strong> and select <strong>Co-sell with AWS</strong> as the opportunity type</li>
+            <li>Enter the customer's AWS Account ID. This is the most important field — without it, AWS cannot match your submission to a real customer, and the opportunity will sit unassigned</li>
+            <li>Fill in the deal details: estimated close date, contract value, and the specific AWS services involved. List actual service names such as Amazon S3 or Amazon RDS, not just "AWS" — AWS uses this to route the opportunity to the right field team</li>
+            <li>In the <strong>Primary Need from AWS</strong> field, choose what you are asking for: technical support, executive sponsor, customer introductions, or proposal review. The more specific you are, the faster the right person at AWS responds</li>
+            <li>Submit. Status shows <strong>Submitted</strong> immediately and moves to <strong>Launched</strong> once an AWS seller accepts it — typically within 5–7 business days</li>
+          </ol>
+          <p class="fe-p"><strong>Common mistakes:</strong></p>
+          <ul class="fe-ul">
+            <li><strong>Missing the AWS Account ID.</strong> The most common reason opportunities sit unassigned for weeks. If you do not have it, ask the customer directly — it takes them 30 seconds to find.</li>
+            <li><strong>Selecting "Other" for AWS services.</strong> "Other" goes to a general queue and often sits untouched. Be specific even if the customer is still evaluating which services they will use.</li>
+            <li><strong>Submitting before telling the customer.</strong> AWS may reach out to the customer directly. An unexpected call from AWS without warning damages the relationship. Tell the customer before you submit.</li>
+            <li><strong>Setting the close date too far out.</strong> AWS prioritizes deals closing within 90 days. Submissions with a close date more than six months away are frequently deprioritized.</li>
+          </ul>
+          <p class="fe-p"><strong>What good looks like:</strong> Your opportunity shows status <strong>Launched</strong> in ACE Pipeline Manager — not just Submitted. You receive a Partner Central email confirming an AWS seller has been assigned, with their name and contact visible in the opportunity record. If the status stays at Submitted for more than 7 business days, verify the AWS Account ID is filled in correctly.</p>
+          <div class="fe-source">Source: <a href="https://aws.amazon.com/partners/programs/ace/" target="_blank">AWS Partner Network · ACE Program Guide</a></div>
         </div>
       </div>
     </div>
 
-    <!-- TAGGING -->
-    <div class="section" id="section-tagging">
-      <div class="page-header">
-        <div class="page-eyebrow">Reference</div>
-        <h1 class="page-title">Tagging rules</h1>
-        <p class="page-desc">Every piece of content must be tagged before publishing. These tags are used by the agent to filter and route content to the correct persona feed.</p>
+    <!-- NEWSLETTER VOICE -->
+    <div class="section" id="s-newsletter">
+      <div class="pg-header">
+        <div class="pg-eye">Part 4 · Reference</div>
+        <h1 class="pg-title">Newsletter voice</h1>
+        <p class="pg-desc">Newsletter structure is defined in Daniela's UX Outline. This section covers voice only — how content sounds when packaged into the newsletter specifically.</p>
       </div>
-      <table class="tag-table">
-        <thead><tr><th>Tag</th><th>Allowed values</th></tr></thead>
-        <tbody>
-          <tr><td><code style="font-family:var(--mono);font-size:12px">content_type</code></td><td><span class="tag-pill">what-changed</span><span class="tag-pill">deep-dive</span><span class="tag-pill">market-pulse</span><span class="tag-pill">news</span></td></tr>
-          <tr><td><code style="font-family:var(--mono);font-size:12px">maturity_level</code></td><td><span class="tag-pill">incubation</span><span class="tag-pill">101</span><span class="tag-pill">201</span><span class="tag-pill">301</span></td></tr>
-          <tr><td><code style="font-family:var(--mono);font-size:12px">primary_persona</code></td><td><span class="tag-pill">partnerships</span><span class="tag-pill">sales</span><span class="tag-pill">finance</span><span class="tag-pill">sales-ops</span><span class="tag-pill">biz-tech</span></td></tr>
-          <tr><td><code style="font-family:var(--mono);font-size:12px">cloud</code></td><td><span class="tag-pill">aws</span><span class="tag-pill">azure</span><span class="tag-pill">gcp</span><span class="tag-pill">multi-cloud</span><span class="tag-pill">general</span></td></tr>
-          <tr><td><code style="font-family:var(--mono);font-size:12px">recency_flag</code></td><td><span class="tag-pill">time-sensitive</span><span class="tag-pill">evergreen</span></td></tr>
-        </tbody>
-      </table>
+
+      <h3>Recency items — add one persona framing sentence</h3>
+      <p>The Recency Feed item is already written. Pull it into the newsletter verbatim or lightly edited, then add one sentence of persona framing connecting it to the issue's primary audience.</p>
+      <div class="template">
+<span class="c-green">// Recency Feed item (Action Required / What's New / Policy Update) — verbatim or lightly edited</span>
+<span class="c-orange">[Item text]</span>
+
+<span class="c-green">// One persona framing sentence</span>
+For <span class="c-blue">[persona]</span>: <span class="c-orange">[one sentence connecting this to their specific workflow]</span>.
+      </div>
+
+      <h3>Universal Guide pulls — keep it brief and useful</h3>
+      <p>Reframe a Universal Guide entry as 3–5 sentences — a "useful thing to know" with a point. It should read like something a knowledgeable colleague would mention in passing, not a formal excerpt.</p>
+      <div class="template">
+<span class="c-green">// The single most useful insight — not the full entry, just the point</span>
+<span class="c-orange">[Key insight]</span>
+
+<span class="c-green">// 1–2 sentences of context: why this matters now</span>
+<span class="c-orange">[Context]</span>
+
+<span class="c-green">// The so what</span>
+<span class="c-orange">[One sentence: what this means for the reader's work]</span>
+      </div>
     </div>
 
-    <!-- CHECKLIST -->
-    <div class="section" id="section-checklist">
-      <div class="page-header">
-        <div class="page-eyebrow">Reference</div>
-        <h1 class="page-title">Quality checklist</h1>
-        <p class="page-desc">Run every piece of content through this before it's finalized. The agent should use this as a self-review step after generating a draft.</p>
+    <!-- QUALITY CHECKLIST -->
+    <div class="section" id="s-checklist">
+      <div class="pg-header">
+        <div class="pg-eye">Part 4 · Reference</div>
+        <h1 class="pg-title">Quality checklist</h1>
+        <p class="pg-desc">Used by both AI agents (self-review before returning output) and human reviewers (before approving for publication). If anything fails, revise before moving forward.</p>
       </div>
       <div class="callout green">
         <div class="callout-label">Agent instruction</div>
-        <div class="callout-text">After generating any draft, re-read the content and verify each category below. If any item fails, revise before returning the output.</div>
+        <div class="callout-text">After generating any draft, re-read the content and verify each category. If any item fails, revise before returning the output.</div>
       </div>
 
-      <h3>Clarity — is it understandable?</h3>
+      <h3>Clarity — can the reader understand it?</h3>
       <div class="checklist">
-        <div class="check-item"><div class="check-box"></div>Does the headline name both the topic and the benefit?</div>
-        <div class="check-item"><div class="check-box"></div>Does the first sentence lead with the most important thing?</div>
-        <div class="check-item"><div class="check-box"></div>Has all jargon been explained on first use?</div>
+        <div class="check-item"><div class="check-box"></div>Does the headline name both the topic and the benefit (or task)?</div>
+        <div class="check-item"><div class="check-box"></div>Does the first sentence lead with what the reader gets — not what the vendor did?</div>
+        <div class="check-item"><div class="check-box"></div>Has every acronym been spelled out and defined on first use?</div>
+        <div class="check-item"><div class="check-box"></div>Has every technical term been explained in plain language before it is used?</div>
+        <div class="check-item"><div class="check-box"></div>Is each sentence doing one thing?</div>
       </div>
 
-      <h3>Relevance — does it affect the reader?</h3>
+      <h3>Relevance — does it affect this reader?</h3>
       <div class="checklist">
-        <div class="check-item"><div class="check-box"></div>Is the content framed for the tagged persona, not a generic reader?</div>
+        <div class="check-item"><div class="check-box"></div>Is the content framed for the correct persona?</div>
         <div class="check-item"><div class="check-box"></div>Does each paragraph include at least one of: impact on role, operational change, recommended action, or risk/implication?</div>
-        <div class="check-item"><div class="check-box"></div>Are all claims in "What Changed" sourced, confirmed, and complete (what changed, who it affects, operational impact)?</div>
+        <div class="check-item"><div class="check-box"></div>Are all claims sourced with a URL and date?</div>
+        <div class="check-item"><div class="check-box"></div>Does the entry meet the minimum completeness requirements for its content type?</div>
       </div>
 
       <h3>Actionability — can the reader do something?</h3>
       <div class="checklist">
         <div class="check-item"><div class="check-box"></div>Is there a clear "so what" — not just a description of what happened?</div>
-        <div class="check-item"><div class="check-box"></div>For Deep Dive: can the reader act differently after reading the last paragraph?</div>
-        <div class="check-item"><div class="check-box"></div>Have filler words (exciting, robust, game-changing) been replaced with specifics?</div>
+        <div class="check-item"><div class="check-box"></div>For Concept entries: can the reader act differently after the last paragraph?</div>
+        <div class="check-item"><div class="check-box"></div>For Action Required entries: is the deadline and consequence explicitly stated?</div>
+        <div class="check-item"><div class="check-box"></div>For Playbooks: does the entry include both Common Mistakes and What Good Looks Like?</div>
+        <div class="check-item"><div class="check-box"></div>Have hype words been replaced with specifics?</div>
+      </div>
+
+      <div class="callout" style="margin-top:1.5rem">
+        <div class="callout-label">The final test</div>
+        <div class="callout-text"><strong>Read the entry as if you have never heard of cloud marketplace.</strong> If you would need to Google a word or phrase to understand what to do next, the entry is not ready to publish.</div>
       </div>
     </div>
 
@@ -775,23 +830,20 @@ Source: <span class="c-orange">[Publication · Date · URL]</span>
 </div>
 
 <script>
-function showSection(id, el) {
-  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-  document.getElementById('section-' + id).classList.add('active');
-  el.classList.add('active');
+function show(id,el){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('s-'+id).classList.add('active');
+  if(el) el.classList.add('active');
 }
-function showPersona(id, el) {
-  document.querySelectorAll('#section-personas .persona-panel').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('#section-personas .ptab').forEach(t => t.classList.remove('active'));
-  document.getElementById('persona-' + id).classList.add('active');
-  el.classList.add('active');
-}
-function switchPersona(section, persona, el) {
-  document.querySelectorAll('#section-' + section + ' .persona-panel').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('#tabs-' + section + ' .ptab').forEach(t => t.classList.remove('active'));
-  document.getElementById(section + '-' + persona).classList.add('active');
-  el.classList.add('active');
+function P(section,persona,el){
+  const pre=section+'-';
+  document.querySelectorAll('[id^="'+pre+'"]').forEach(p=>{if(p.classList.contains('ppanel'))p.classList.remove('active')});
+  const tabs=document.getElementById('tabs-'+section);
+  if(tabs)tabs.querySelectorAll('.ptab').forEach(t=>t.classList.remove('active'));
+  const panel=document.getElementById(section+'-'+persona);
+  if(panel)panel.classList.add('active');
+  if(el)el.classList.add('active');
 }
 </script>
 </body>
